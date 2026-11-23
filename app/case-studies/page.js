@@ -4,7 +4,8 @@ import Image from 'next/image';
 import { canOptimizeImage } from '../../lib/image-config.mjs';
 export const revalidate = 300;
 export const metadata = {
-  title: 'Case Studies | CodeSquad',
+  alternates: { canonical: '/case-studies' },
+  title: 'Software, Automation & Marketing Case Studies | CodeSquad',
   description: 'Production systems built for healthcare, physical appointment-based businesses, and e-commerce teams — designed around their needs.'
 };
 
@@ -35,7 +36,7 @@ export default async function Page() {
       <section className="cs-section cs-case-section title-navy" style={{ paddingBottom: '44px' }}>
         <div className="cs-container">
           <div className="cs-heading cs-heading--center reveal">
-            <h2>Case studies</h2>
+            <h1>Case studies</h1>
             <p>Production systems built for healthcare, appointment-based and e-commerce teams.</p>
           </div>
           <div className="cs-cats" id="caseCats" role="group" aria-label="Filter case studies by category">
@@ -67,7 +68,7 @@ export default async function Page() {
                 <div className="cs-scard__thumb"><Image src={c.img} alt={c.name} width={1000} height={625} sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 400px" unoptimized={!canOptimizeImage(c.img)} /></div>
                 <div className="cs-scard__body">
                   <span className="cs-scard__tag">{c.cat}</span>
-                  <h3>{c.tagline}</h3>
+                  <h2>{c.tagline}</h2>
                   <p className="cs-scard__client">{c.name}</p>
                   <div className="cs-scard__visit"><span>Read case study</span><Arrow /></div>
                 </div>

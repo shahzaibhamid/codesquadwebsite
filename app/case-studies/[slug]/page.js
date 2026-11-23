@@ -1,3 +1,6 @@
+import Image from 'next/image';
+import { canOptimizeImage } from '../../../lib/image-config.mjs';
+import { caseBody } from '../../../lib/reader-content';
 import { notFound } from 'next/navigation';
 import { getCases, getCase } from '../../../lib/store';
 
@@ -11,8 +14,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const p = await getCase(params.slug);
-  if (!p) return { title: 'Case Study | CodeSquad' };
-  return { title: `${p.name} — Case Study | CodeSquad`, description: p.tagline };
+  if (!p?.body || p.published === false) return { title: 'Case Study | CodeSquad' };
+  return { alternates: { canonical: `/case-studies/${encodeURIComponent(p.slug)}` }, title: `${p.name} — Case Study | CodeSquad`, description: p.tagline };
 }
 
 const CallArrow = () => (
@@ -22,18 +25,19 @@ const CallArrow = () => (
 export default async function Page({ params }) {
   const item = await getCase(params.slug);
   const html = item?.body || '';
-  if (!html) notFound();
+  if (!html || item.published === false) notFound();
   // Designed case studies store their full layout (<article class="cs-study">…). Bodies
   // copied from the old case_studies table are plain text sections, so wrap those in the
   // same hero + CTA layout instead of dropping them under the fixed header unstyled.
+  const rendered = caseBody(html, item);
   const isDesigned = /class="cs-study"/.test(html);
   return (
     <main id="top" className="cs-body cs-reader cs-reader--study">
-      {isDesigned ? <div dangerouslySetInnerHTML={{ __html: html }} /> : (
+      {isDesigned ? <div dangerouslySetInnerHTML={{ __html: rendered }} /> : (
         <div>
           <article className="cs-study">
             <header className="cs-study-hero cs-study-hero--cover cs-study-hero--dark">
-              {item.img ? <img className="cs-study-hero__image" src={item.img} alt={`${item.name} case study cover`} /> : null}
+              {item.img ? <Image fill sizes="100vw" unoptimized={!canOptimizeImage(item.img)} className="cs-study-hero__image" src={item.img} alt={`${item.name} case study cover`} /> : null}
               <div className="cs-study-hero__contrast" />
               <div className="cs-container">
                 <a className="cs-study-back" href="/case-studies">← All case studies</a>
@@ -44,7 +48,7 @@ export default async function Page({ params }) {
             </header>
             <section className="cs-study-section">
               <div className="cs-container">
-                <div className="cs-article" dangerouslySetInnerHTML={{ __html: html }} />
+                <div className="cs-article" dangerouslySetInnerHTML={{ __html: rendered }} />
               </div>
             </section>
             <section className="cs-study-cta">

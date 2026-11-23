@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { canOptimizeImage } from '../../lib/image-config.mjs';
 export const revalidate = 300;
 export const metadata = {
+  alternates: { canonical: '/blog' },
   title: 'CodeSquad Blog | AI Automation, SMEs & Business Growth',
   description: 'Practical, technical perspectives on AI automation, SMEs, AEO/SEO, lead generation, software development and scaling operations.'
 };

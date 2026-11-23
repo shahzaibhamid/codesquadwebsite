@@ -1,6 +1,7 @@
 import AuditForm from '../../components/AuditForm';
 
 export const metadata = {
+  alternates: { canonical: '/inquiry' },
   title: 'Free Business Growth & Booking Audit | CodeSquad',
   description: 'Answer 7 quick questions to help us identify where your business may be losing leads, bookings, and growth opportunities.'
 };

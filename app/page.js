@@ -1,3 +1,4 @@
+import { siteUrl } from '../lib/site-url';
 import { getContent } from '../lib/content';
 import { renderClientStories } from '../lib/clientStories';
 import { getPublishedCases } from '../lib/store';
@@ -6,9 +7,9 @@ export const revalidate = 300;
 
 const title = 'AI Automation, Custom Software & Growth Marketing Agency | CodeSquad';
 const description = 'CodeSquad designs and builds AI automation, custom software, SEO/GEO/AEO, and performance marketing systems for growing businesses — engineered into your stack, measured on revenue.';
-const canonicalUrl = 'https://codesquad.ai/';
+const canonicalUrl = siteUrl('/');
 const previewImage = {
-  url: 'https://codesquad.ai/home-hero-poster.jpg',
+  url: siteUrl('/home-hero-poster.jpg'),
   width: 1920,
   height: 1080,
   alt: 'CodeSquad homepage banner: working at a computer',

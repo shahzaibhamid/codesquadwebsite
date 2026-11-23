@@ -1,16 +1,17 @@
 import './globals.css';
+import { SITE_ORIGIN } from '../lib/site-url';
 import SiteChrome from '../components/SiteChrome';
 import Script from 'next/script';
 import { DM_Sans, Fraunces } from 'next/font/google';
 
-const bodyFont = DM_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-dm-sans' });
-const displayFont = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], display: 'swap', variable: '--font-fraunces' });
+const bodyFont = DM_Sans({ subsets: ['latin'], display: 'optional', variable: '--font-dm-sans' });
+const displayFont = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], display: 'optional', variable: '--font-fraunces' });
 
 // Favicon comes from the file-based convention (app/favicon.ico, app/icon.png,
 // app/apple-icon.png) so it's served from a stable, crawlable URL — Google's
 // favicon indexing doesn't pick up data: URIs, which this used to be.
 export const metadata = {
-  metadataBase: new URL('https://www.codesquad.ai'),
+  metadataBase: new URL(SITE_ORIGIN),
   title: 'medspa.codesquad — The Med Spa Growth System',
   description: 'CodeSquad builds one connected growth system — ads, landing pages, CRM, 3-second follow-up, booking, SEO content and reporting — built into your existing stack. No rip-and-replace.'
 };

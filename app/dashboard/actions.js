@@ -33,13 +33,18 @@ function writeBlocker() {
   return '';
 }
 
-function refreshPosts(...slugs) {
+function refreshDiscovery() {
   revalidateTag(CACHE_TAG);
+  for (const path of ['/sitemap.xml', '/llms.txt', '/llms-full.txt']) revalidatePath(path);
+}
+
+function refreshPosts(...slugs) {
+  refreshDiscovery();
   for (const s of new Set(slugs.filter(Boolean))) revalidatePath(`/blog/${s}`);
   revalidatePath('/blog'); revalidatePath('/'); revalidatePath('/dashboard');
 }
 function refreshCases(...slugs) {
-  revalidateTag(CACHE_TAG);
+  refreshDiscovery();
   for (const s of new Set(slugs.filter(Boolean))) revalidatePath(`/case-studies/${s}`);
   revalidatePath('/case-studies'); revalidatePath('/'); revalidatePath('/dashboard/case-studies');
 }

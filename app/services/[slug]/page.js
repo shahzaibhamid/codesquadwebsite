@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const s = getService(params.slug);
   if (!s) return {};
-  return { title: `${s.title} Services | CodeSquad`, description: s.meta || s.sub };
+  return { alternates: { canonical: `/services/${encodeURIComponent(s.slug)}` }, title: `${s.title} Services | CodeSquad`, description: s.meta || s.sub };
 }
 
 export default function Page({ params }) {
