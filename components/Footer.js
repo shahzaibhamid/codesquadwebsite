@@ -81,7 +81,7 @@ export default function Footer() {
             <a className="cs-btn cs-btn--primary" href="https://calendly.com/code_squad/30min" target="_blank" rel="noopener noreferrer"><PhoneIcon /> Book a Free Call</a>
           </div>
           <div>
-            <h4>Pages</h4>
+            <h2>Pages</h2>
             <ul>
               <li><a href="/">Home</a></li>
               <li><a href="/industry">Industries</a></li>
@@ -91,7 +91,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Solutions</h4>
+            <h2>Solutions</h2>
             <ul>
               <li><a href="/services/ai-automation">AI &amp; Automation</a></li>
               <li><a href="/services/websites-software">Websites &amp; Software</a></li>
@@ -101,7 +101,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Contact</h4>
+            <h2>Contact</h2>
             <ul>
               <li><a href="tel:+13073964945"><PhoneIcon />+1 (307) 396-4945</a></li>
               <li><a href="mailto:info@codesquad.ai"><MailIcon />info@codesquad.ai</a></li>
@@ -109,7 +109,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Where we work</h4>
+            <h2>Where we work</h2>
             <ul className="cs-footer__countries">
               {countries.map((c) => (
                 <li key={c.code}><span className="cs-country__flag" aria-hidden="true">{flags[c.code]}</span>{c.name}</li>

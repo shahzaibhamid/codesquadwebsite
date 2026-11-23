@@ -24,7 +24,7 @@ export default function RootLayout({ children }) {
         {/* Facebook domain verification (Meta Business → Domains) */}
         <meta name="facebook-domain-verification" content="r2i0hqgw34i3st9vulojncr8qfp03h" />
         {/* Google Tag Manager */}
-        <Script id="google-tag-manager" strategy="afterInteractive"
+        <Script id="google-tag-manager" strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -35,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         {/* End Google Tag Manager */}
         {/* Meta Pixel Code */}
-        <Script id="meta-pixel" strategy="afterInteractive"
+        <Script id="meta-pixel" strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?

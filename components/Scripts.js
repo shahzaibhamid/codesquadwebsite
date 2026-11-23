@@ -531,7 +531,7 @@ export default function Scripts() {
 
     // "Ready to build?" inline Calendly (tablet/desktop only; phones use the Book a Free Call button and load nothing).
     // The card has a fixed height (the section never grows); longer Calendly views scroll inside with the scrollbar clipped.
-    // Start loading as soon as the homepage mounts at a width that shows the widget.
+    // Prepare the widget shortly before it scrolls into view, without competing with the hero.
     // The placeholder keeps a working link if the calendar cannot load.
     const cal = document.querySelector('[data-calendly]');
     if (cal && !cal.querySelector('iframe')) {
@@ -581,9 +581,14 @@ export default function Scripts() {
         on(s, 'load', () => mount(target));
         on(s, 'error', fail);
       };
-      load(cal);
-      on(phoneMq, 'change', () => load(cal));
-      cleanups.push(() => { clearTimeout(failTimer); clearTimeout(revealTimer); });
+      let nearCalendar = false;
+      const calendarObserver = new IntersectionObserver(([entry]) => {
+        nearCalendar = entry.isIntersecting;
+        if (nearCalendar) load(cal);
+      }, { rootMargin: '400px' });
+      calendarObserver.observe(cal);
+      on(phoneMq, 'change', () => { if (nearCalendar) load(cal); });
+      cleanups.push(() => { calendarObserver.disconnect(); clearTimeout(failTimer); clearTimeout(revealTimer); });
     }
 
     // hero typing headline: types each word, pauses, deletes, loops; syncs the audience chips
@@ -622,7 +627,7 @@ export default function Scripts() {
 
     // client stories (homepage): review cards expand on desktop hover or keyboard focus. Swipe /
     // trackpad scroll it natively; the header arrows step one card and disable at either end.
-    // Testimonial players preload silently and share one dialog.
+    // Testimonial players prepare on intent and share one dialog.
     const cst = document.querySelector('[data-cst]');
     if (cst) {
       const rail = cst.querySelector('.cst-rail');
@@ -713,28 +718,34 @@ export default function Scripts() {
         cst.querySelectorAll('[data-video]').forEach((btn) => {
           const id = btn.dataset.video;
           if (!/^[\w-]{11}$/.test(id || '')) return;
-          let entry = players.get(id);
-          if (!entry) {
-            const frame = document.createElement('iframe');
-            frame.title = btn.getAttribute('aria-label').replace(/^Watch /, '');
-            frame.hidden = true;
-            frame.loading = 'eager';
-            frame.src = `https://www.youtube.com/embed/${id}?enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
-            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-            frame.allowFullscreen = true;
-            frame.referrerPolicy = 'strict-origin-when-cross-origin';
-            holder.appendChild(frame);
-            entry = { frame, ready: false, player: null };
-            players.set(id, entry);
-            loadYouTubeAPI().then((YT) => {
-              if (!frame.isConnected || !players.has(id)) return;
-              entry.player = new YT.Player(frame, { events: { onReady: () => {
-                entry.ready = true;
-                if (active === entry && modal.open) entry.player.playVideo();
-              } } });
-            }).catch(() => {}); // The iframe's own play button is still available.
-          }
+          const prepare = () => {
+            let entry = players.get(id);
+            if (!entry) {
+              const frame = document.createElement('iframe');
+              frame.title = btn.getAttribute('aria-label').replace(/^Watch /, '');
+              frame.hidden = true;
+              frame.loading = 'eager';
+              frame.src = `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
+              frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+              frame.allowFullscreen = true;
+              frame.referrerPolicy = 'strict-origin-when-cross-origin';
+              holder.appendChild(frame);
+              entry = { frame, ready: false, player: null };
+              players.set(id, entry);
+              loadYouTubeAPI().then((YT) => {
+                if (!frame.isConnected || !players.has(id)) return;
+                entry.player = new YT.Player(frame, { events: { onReady: () => {
+                  entry.ready = true;
+                  if (active === entry && modal.open) entry.player.playVideo();
+                } } });
+              }).catch(() => {}); // The iframe's own play button is still available.
+            }
+            return entry;
+          };
+          on(btn, 'pointerenter', (event) => { if (event.pointerType === 'mouse') prepare(); });
+          on(btn, 'focus', prepare);
           on(btn, 'click', () => {
+            const entry = prepare();
             active = entry;
             entry.frame.hidden = false;
             modal.classList.toggle('is-wide', btn.hasAttribute('data-wide'));
