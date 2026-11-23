@@ -88,6 +88,7 @@ export default function Footer() {
               <li><a href="/case-studies">Case Studies</a></li>
               <li><a href="/blog">Blog</a></li>
               <li><a href="/#contact">Contact</a></li>
+              <li><a href="/privacy-policy">Privacy Policy</a></li>
             </ul>
           </div>
           <div>
@@ -118,7 +119,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="cs-footer__bottom">
-          <span>© 2026 CodeSquad. All rights reserved.</span>
+          <span>© 2026 CodeSquad. All rights reserved. · <a className="cs-footer__legal" href="/privacy-policy">Privacy Policy</a></span>
           <span>Built for scale — AI automation &amp; custom software.</span>
           <a className="cs-footer__top" href="#header" aria-label="Back to top">Back to top <span aria-hidden="true">↑</span></a>
         </div>
