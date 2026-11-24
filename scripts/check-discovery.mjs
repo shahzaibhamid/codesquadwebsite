@@ -4,6 +4,32 @@ import { hiddenPosts, postRedirects, serviceRedirects } from '../lib/redirects.m
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:3100');
 const origin = 'https://www.codesquad.ai';
+const publisherId = origin + '/#organization';
+
+function checkStructuredData(html, url, path) {
+  const nodes = html.querySelectorAll('script[type="application/ld+json"]').flatMap(script => {
+    const data = JSON.parse(script.innerHTML);
+    return data['@graph'] || data;
+  });
+  if (path === '/') {
+    const organization = nodes.find(node => node['@type'] === 'Organization');
+    const website = nodes.find(node => node['@type'] === 'WebSite');
+    assert.equal(organization?.['@id'], publisherId);
+    assert.equal(organization.url, url);
+    assert.equal(website?.url, url);
+    assert.equal(website.publisher['@id'], publisherId);
+  } else if (path.startsWith('/blog/')) {
+    const posts = nodes.filter(node => node['@type'] === 'BlogPosting');
+    assert.equal(posts.length, 1, path);
+    const [post] = posts;
+    assert.equal(post.headline, html.querySelector('main h1').text, path);
+    assert.equal(post.mainEntityOfPage, url);
+    assert.equal(post.publisher['@id'], publisherId);
+  } else if (path.startsWith('/services/')) {
+    const service = nodes.find(node => node['@type'] === 'Service');
+    assert.equal(service?.provider['@id'], publisherId, path);
+  }
+}
 
 async function get(path, type) {
   const response = await fetch(new URL(path, base), { redirect: 'manual' });
@@ -32,6 +58,7 @@ for (const url of urls) {
     assert.deepEqual(html.querySelectorAll('link[rel=canonical]').map(link => new URL(link.getAttribute('href')).href), [url], path);
     assert.doesNotMatch(html.querySelector('meta[name=robots]')?.getAttribute('content') || '', /noindex/i);
     if (suffix === '') {
+      checkStructuredData(html, url, path);
       assert.equal(html.querySelectorAll('main h1').length, 1, path);
       const title = html.querySelector('title')?.text.trim();
       assert.ok(title && !pageTitles.has(title), 'Missing or duplicate title on ' + path);

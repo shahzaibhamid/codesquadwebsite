@@ -1,4 +1,6 @@
 import { siteUrl } from '../lib/site-url';
+import JsonLd from '../components/JsonLd';
+import { homepageIdentity } from '../lib/structured-data';
 import { getContent } from '../lib/content';
 import { renderClientStories } from '../lib/clientStories';
 import { getPublishedCases } from '../lib/store';
@@ -36,5 +38,8 @@ export const metadata = {
 };
 export default async function Home() {
   const cases = await getPublishedCases();
-  return <main id="top" dangerouslySetInnerHTML={{ __html: getContent('home').replace('<!--#client-stories-->', () => renderClientStories(cases)) }} />;
+  return <>
+    <JsonLd data={homepageIdentity} />
+    <main id="top" dangerouslySetInnerHTML={{ __html: getContent('home').replace('<!--#client-stories-->', () => renderClientStories(cases)) }} />
+  </>;
 }

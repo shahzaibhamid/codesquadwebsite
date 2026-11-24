@@ -1,4 +1,6 @@
 import { articleBody } from '../../../lib/reader-content';
+import JsonLd from '../../../components/JsonLd';
+import { blogPosting } from '../../../lib/structured-data';
 import { notFound } from 'next/navigation';
 import { getPosts, getPost } from '../../../lib/store';
 import { postRedirects, isHiddenPost } from '../../../lib/redirects.mjs';
@@ -41,6 +43,7 @@ export default async function Page({ params }) {
   const isFullArticle = /class="cs-single"/.test(html);
   return (
     <main id="top" className="cs-body cs-reader">
+      <JsonLd data={blogPosting(post)} />
       <div className="wrap cs-reader-top">
         <a href="/blog" className="cs-back-link">← All articles</a>
       </div>
