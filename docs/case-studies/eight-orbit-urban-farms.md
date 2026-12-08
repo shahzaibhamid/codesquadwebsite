@@ -11,7 +11,7 @@ How CodeSquad AI Solutions engineered a dual-stage computer vision pipeline and 
 | **Scale** | 1,450–1,500 acres across 18 active fields |
 | **Sensor fleet** | 1,800–2,100 soil sensors · 22–45 weather sensors · 4–8 aerial crop health sensors |
 | **Timeline** | 5-month MVP: 10 Agile sprints across 5 milestones |
-| **Core services** | Computer Vision for Defect & Disease Classification · Automated Threshold & Alert Engines · IoT Data Engineering · Full-Stack Platform Development · Cloud Infrastructure & DevOps |
+| **Core services** | AI Automation · AI Video Creation |
 | **AI / ML** | EfficientNetB5 (disease classification) · UNet with ResNet backbone (segmentation) · LightGBM, Random Forest, GBM (tabular forecasting) |
 | **Field hardware** | MicaSense RedEdge (multispectral) · FLIR Vue TZ20 (thermal) · Decagon EC-5 · Yara N-Tester · PT1000 · Davis Vantage Pro2 · Campbell Scientific ARG100 |
 | **Platform** | Django · PostgreSQL · React + TypeScript · AWS S3 · AWS ECS/EC2 · CloudWatch · TLS · RBAC · CI/CD (Dev / Staging / Production) |

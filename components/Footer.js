@@ -78,7 +78,7 @@ export default function Footer() {
               <img className="cs-logo" src="/logo.png" alt="CodeSquad — AI Solutions" width="190" height="44" />
             </a>
             <p>AI automation and software development agency. We build automation engines, AI agents, and custom systems that scale your business inside your existing stack.</p>
-            <a className="cs-btn cs-btn--primary" href="https://calendly.com/code_squad/30min" target="_blank" rel="noopener noreferrer"><PhoneIcon /> Book a Free Call</a>
+            <a className="cs-btn cs-btn--primary" href="/inquiry">Get a Free Assessment</a>
           </div>
           <div>
             <h2>Pages</h2>

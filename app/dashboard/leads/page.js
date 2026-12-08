@@ -47,42 +47,43 @@ export default async function LeadsPage({ searchParams }) {
       {loadError ? (
         <div className="dash-note dash-note--err" role="alert">{loadError}</div>
       ) : (
-        <div className="dash-note">Growth Audit requests from the <a href="/inquiry" target="_blank" rel="noopener">/inquiry</a> page, plus earlier inquiries. {isLive() ? 'Saved in Supabase.' : 'Local development: saved to content/leads.json.'}</div>
+        <div className="dash-note">Business assessments and earlier audit requests from the <a href="/inquiry" target="_blank" rel="noopener">/inquiry</a> page, plus earlier inquiries. {isLive() ? 'Saved in Supabase.' : 'Local development: saved to content/leads.json.'}</div>
       )}
       <div className="dash-table">
-        <div className="dash-tr dash-tr--head dash-tr--leads"><span>Name / Business</span><span>Contact</span><span>Type</span><span>Budget</span><span>Timeline</span><span>Quality</span><span>Date</span><span>Actions</span></div>
+        <div className="dash-tr dash-tr--head dash-tr--leads"><span>Name / Business</span><span>Contact</span><span>Type</span><span>Service / Budget</span><span>Timeline</span><span>Quality</span><span>Date</span><span>Actions</span></div>
         {leads.map((l, i) => {
           const p = normalize(l.payload);
           const hasAnswers = Array.isArray(p.answers) && p.answers.length > 0;
           const biz = p.businessName || p.business;
           const profileUrl = profileHref(p.profile);
-          const type = answerOf(p, 'businessType');
-          const budget = answerOf(p, 'budget');
+          const currentAssessment = l.source === 'Business Assessment';
+          const type = answerOf(p, currentAssessment ? 'industry' : 'businessType');
+          const serviceOrBudget = answerOf(p, currentAssessment ? 'service' : 'budget');
           const timeline = answerOf(p, 'timeline');
           const hasDetail = hasAnswers || p.profile || (!hasAnswers && p.message);
           return (
             <div key={l.id || i}>
               <div className="dash-tr dash-tr--leads">
-                <span>
+                <span data-label="Name / Business">
                   <span className="dash-td--title">{l.name || '—'}</span>
                   {biz ? <span className="dash-sub">{biz}</span> : null}
                 </span>
-                <span className="dash-muted dash-contact">
+                <span data-label="Contact" className="dash-muted dash-contact">
                   {l.email ? <a href={`mailto:${l.email}`}>{l.email}</a> : '—'}
                   {p.phone ? <a href={`tel:${String(p.phone).replace(/[^\d+]/g, '')}`}>{p.phone}</a> : null}
                 </span>
-                <span className="dash-clip" title={type}>{type}</span>
-                <span className="dash-clip" title={budget}>{budget}</span>
-                <span className="dash-clip" title={timeline}>{timeline}</span>
-                <span className="dash-pills"><span className="dash-pill">{l.source || '—'}</span>{p.lowIntent ? <span className="dash-pill dash-pill--low">{p.lowIntent}</span> : null}{p.tags.map((t) => <span key={t} className="dash-pill">{t}</span>)}</span>
-                <span className="dash-muted">{l.date || '—'}</span>
+                <span data-label="Type" className="dash-clip" title={type}>{type}</span>
+                <span data-label="Service / Budget" className="dash-clip" title={serviceOrBudget}>{serviceOrBudget}</span>
+                <span data-label="Timeline" className="dash-clip" title={timeline}>{timeline}</span>
+                <span data-label="Quality" className="dash-pills"><span className="dash-pill">{l.source || '—'}</span>{p.lowIntent ? <span className="dash-pill dash-pill--low">{p.lowIntent}</span> : null}{p.tags.map((t) => <span key={t} className="dash-pill">{t}</span>)}</span>
+                <span data-label="Date" className="dash-muted">{l.date || '—'}</span>
                 <span className="dash-actions">
                   <form action={deleteLeadAction}><input type="hidden" name="id" value={l.id ?? ''} /><button type="submit" className="dash-del">Delete</button></form>
                 </span>
               </div>
               {hasDetail ? (
                 <details className="dash-lead-more">
-                  <summary>{hasAnswers ? 'View audit answers' : 'View details'}</summary>
+                  <summary>{hasAnswers ? 'View answers' : 'View details'}</summary>
                   <div className="dash-lead-detail">
                     {p.profile ? (
                       <span><b>Website / Instagram:</b> {profileUrl ? <a href={profileUrl} target="_blank" rel="noopener noreferrer">{p.profile}</a> : p.profile}</span>

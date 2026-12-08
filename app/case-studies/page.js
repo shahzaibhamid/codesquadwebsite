@@ -1,3 +1,4 @@
+import { FEATURED_CASE_SLUGS, RESEARCH_CASE_SLUGS } from '../../lib/clientStories';
 import { caseCats } from '../../lib/posts';
 import { getPublishedCases } from '../../lib/store';
 import Image from 'next/image';
@@ -22,7 +23,9 @@ export default async function Page() {
     'energybits',
     'gengyveusa',
   ];
-  const caseStudies = (await getPublishedCases()).map((c) =>
+  const caseStudies = (await getPublishedCases())
+    .filter(c => !FEATURED_CASE_SLUGS.includes(c.slug) && !RESEARCH_CASE_SLUGS.has(c.slug))
+    .map((c) =>
     c.slug === 'gengyveusa' ? { ...c, filter: healthcareFilter } : c
   ).sort((a, b) => {
     const aIndex = healthcareOrder.indexOf(a.slug);

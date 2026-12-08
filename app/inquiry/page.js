@@ -1,47 +1,40 @@
 import AuditForm from '../../components/AuditForm';
+import { peopleTrained } from '../../lib/training';
 
 export const metadata = {
   alternates: { canonical: '/inquiry' },
-  title: 'Free Business Growth & Booking Audit | CodeSquad',
-  description: 'Answer 7 quick questions to help us identify where your business may be losing leads, bookings, and growth opportunities.'
+  title: 'Free Business Growth Assessment | CodeSquad',
+  description: 'Request a free business growth assessment from CodeSquad, led by Shahzaib Hamid, whose experience spans applied AI, software engineering, and team training.'
 };
-
-const CLIENT_PATH = [
-  { stage: 'Someone looks for what you offer', leak: "You don't show up enough on Google" },
-  { stage: 'They send an inquiry', leak: 'Calls get missed or replies come too slowly' },
-  { stage: 'Your team follows up', leak: 'The lead goes quiet and never books' },
-  { stage: 'They book an appointment' }
-];
 
 export default function InquiryPage() {
   return (
     <main id="top">
       <section className="sec dark inq-sec" id="contact">
-        <div className="wrap audit-hero">
+        <div className="wrap audit-hero inquiry-hero">
           <div className="audit-hero__head">
-            <p className="audit-hero__kicker">Free Business Growth &amp; Booking Audit</p>
-            <h1 className="audit-hero__title">Are You Losing Potential Clients Without Knowing It?</h1>
-            <p className="audit-hero__lead">Getting inquiries is one thing. Turning them into booked appointments is another.</p>
+            <div className="inquiry-heading">
+              <h1 className="audit-hero__title">Get a Free Business Growth Assessment</h1>
+              <p className="audit-hero__lead inquiry-intro">Tell us what you’d like to improve. Our team will review your answers and get in touch to discuss next steps.</p>
+            </div>
+            <div className="inquiry-founder">
+              <div className="inquiry-founder__profile">
+                <img src="/founder.jpeg" alt="" width="800" height="800" />
+                <div>
+                  <h2>Shahzaib Hamid</h2>
+                  <p>Founder &amp; CEO, CodeSquad · PhD in Applied AI</p>
+                </div>
+              </div>
+              <p>Shahzaib founded CodeSquad in 2021 and leads its engineering team. He helps businesses decide where AI can save time, then works with his team to build custom software, automate repetitive tasks, and bring business data into one place.</p>
+              <p>He has trained {peopleTrained} people. He helps individuals use Claude to build software, create AI automations, and develop marketing and growth systems. He also trains business teams to run their own systems. At Superior University, his courses covered machine learning and computer vision.</p>
+              <a href="/founder">Meet Shahzaib <span aria-hidden="true">→</span></a>
+            </div>
           </div>
 
           <div className="audit-hero__form">
             <AuditForm />
           </div>
 
-          <div className="audit-hero__path">
-            <h2 className="audit-path__title">Where clients slip away</h2>
-            <ol className="audit-path">
-              {CLIENT_PATH.map(({ stage, leak }) => (
-                <li key={stage} className="audit-path__stage">
-                  <span className="audit-path__name">{stage}</span>
-                  {leak ? <span className="audit-path__leak">{leak}</span> : null}
-                </li>
-              ))}
-            </ol>
-            <p className="audit-alt">
-              Prefer to talk now? Call <a href="tel:+13073964945">+1 (307) 396-4945</a>, email <a href="mailto:info@codesquad.ai">info@codesquad.ai</a>, or <a href="https://calendly.com/code_squad/30min" target="_blank" rel="noopener">book on Calendly</a>.
-            </p>
-          </div>
         </div>
       </section>
     </main>

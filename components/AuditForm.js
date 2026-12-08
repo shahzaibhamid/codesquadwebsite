@@ -2,20 +2,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import { submitAuditAction } from '../app/inquiry/actions';
-import { AUDIT_QUESTIONS } from '../lib/auditQuestions';
+import { assessmentQuestions } from '../lib/assessment';
+import { trainingPath } from '../lib/training';
 import { PHONE_PATTERN, PHONE_MAX_LENGTH, PHONE_HINT } from '../lib/phone';
 
-const CALENDLY = 'https://calendly.com/code_squad/30min';
 const ADVANCE_DELAY_MS = 200;
 const HEADER_CLEARANCE_PX = 92; // matches scroll-padding-top in globals.css
 
-// Steps: 1–7 are the questions, 8 is the contact details.
-const TOTAL_QUESTIONS = AUDIT_QUESTIONS.length;
-const CONTACT_STEP = TOTAL_QUESTIONS + 1;
-
 function SubmitButton() {
   const { pending } = useFormStatus();
-  return <button type="submit" className="btn btn-dark audit-submit" disabled={pending}>{pending ? 'Sending…' : 'Request My Free Audit →'}</button>;
+  return <button type="submit" className="btn btn-dark audit-submit" disabled={pending}>{pending ? 'Sending…' : 'Request My Free Assessment →'}</button>;
 }
 
 function BackButton({ onClick }) {
@@ -27,6 +23,8 @@ export default function AuditForm() {
   const [state, formAction] = useFormState(submitAuditAction, {});
   const [step, setStep] = useState(1);
   const [answers, setAnswers] = useState({});
+  const questions = assessmentQuestions(answers);
+  const contactStep = questions.length + 1;
   const [otherText, setOtherText] = useState('');
   const [contact, setContact] = useState({ name: '', businessName: '', email: '', phone: '', profile: '' });
   const headingRef = useRef(null);
@@ -60,7 +58,11 @@ export default function AuditForm() {
   };
 
   const choose = (id, option) => {
-    setAnswers((prev) => ({ ...prev, [id]: option }));
+    setAnswers((prev) => {
+      const next = { ...prev, [id]: option };
+      const active = assessmentQuestions(next);
+      return Object.fromEntries(active.filter(q => q.id in next).map(q => [q.id, next[q.id]]));
+    });
     clearTimeout(advanceTimer.current);
     advanceTimer.current = setTimeout(() => goTo(step + 1), ADVANCE_DELAY_MS);
   };
@@ -68,7 +70,7 @@ export default function AuditForm() {
   const typedAnswer = otherText.trim();
   const submitOther = () => {
     if (!typedAnswer) return;
-    setAnswers((prev) => ({ ...prev, [AUDIT_QUESTIONS[step - 1].id]: typedAnswer }));
+    setAnswers((prev) => ({ ...prev, [questions[step - 1].id]: typedAnswer }));
     goTo(step + 1);
   };
 
@@ -78,38 +80,36 @@ export default function AuditForm() {
     return (
       <div className="audit-card audit-done is-underway">
         <div className="audit-done__icon" aria-hidden="true">✓</div>
-        <h2 className="audit-title" ref={headingRef} tabIndex={-1}>Your Growth Audit Request Is In!</h2>
-        <p className="audit-text">Thanks for sharing your business details. The CodeSquad team will review your answers and reach out to discuss where you may be missing leads, bookings, or growth opportunities.</p>
-        <p className="audit-text">Want to discuss your results sooner? Schedule your free consultation.</p>
-        <a className="btn btn-dark" href={CALENDLY} target="_blank" rel="noopener noreferrer">Book a Free Call</a>
+        <h2 className="audit-title" ref={headingRef} tabIndex={-1}>Your Assessment Request Is In!</h2>
+        <p className="audit-text">Thanks for sharing your business details. Our team will review your answers about {answers.service?.toLowerCase()} and contact you to discuss next steps.</p>
       </div>
     );
   }
 
-  const isContact = step === CONTACT_STEP;
-  const current = AUDIT_QUESTIONS[step - 1];
+  const isContact = step === contactStep;
+  const current = questions[step - 1];
 
   return (
     <div className={`audit-card${step > 1 ? ' is-underway' : ''}`}>
       <div className="audit-progress">
-        <p className="audit-count" aria-live="polite">{isContact ? 'Last step: your details' : `Question ${step} of ${TOTAL_QUESTIONS}`}</p>
-        <div className="audit-bar" aria-hidden="true"><span style={{ width: `${(step / CONTACT_STEP) * 100}%` }} /></div>
+        <p className="audit-count" aria-live="polite">{isContact ? 'Last step: your details' : `Question ${step} of ${questions.length}`}</p>
+        <div className="audit-bar" aria-hidden="true"><span style={{ width: `${(step / contactStep) * 100}%` }} /></div>
       </div>
 
       {isContact ? (
         <form className="audit-step" key="contact" action={formAction}>
           <h2 className="audit-title" ref={headingRef} tabIndex={-1}>Contact Information</h2>
-          {AUDIT_QUESTIONS.map((q) => <input key={q.id} type="hidden" name={q.id} value={answers[q.id] || ''} />)}
+          {questions.map((q) => <input key={q.id} type="hidden" name={q.id} value={answers[q.id] || ''} />)}
           <div className="field"><label htmlFor="audit-name">Full Name</label><input type="text" id="audit-name" name="name" value={contact.name} onChange={updateContact} placeholder="Jane Smith" required maxLength={120} autoComplete="name" /></div>
           <div className="field"><label htmlFor="audit-business">Business Name</label><input type="text" id="audit-business" name="businessName" value={contact.businessName} onChange={updateContact} placeholder="Your business" required maxLength={160} autoComplete="organization" /></div>
           <div className="field"><label htmlFor="audit-email">Business Email</label><input type="email" id="audit-email" name="email" value={contact.email} onChange={updateContact} placeholder="jane@yourbusiness.com" required maxLength={200} autoComplete="email" /></div>
           <div className="field"><label htmlFor="audit-phone">Phone Number</label><input type="tel" id="audit-phone" name="phone" value={contact.phone} onChange={updateContact} placeholder="(941) 555-0100" required maxLength={PHONE_MAX_LENGTH} autoComplete="tel" inputMode="tel" pattern={PHONE_PATTERN} title={PHONE_HINT} /></div>
-          <div className="field"><label htmlFor="audit-profile">Business Website or Instagram Profile (optional)</label><input type="text" id="audit-profile" name="profile" value={contact.profile} onChange={updateContact} placeholder="yourbusiness.com or @yourbusiness" maxLength={200} /></div>
+          <div className="field"><label htmlFor="audit-profile">Business Website (optional)</label><input type="text" id="audit-profile" name="profile" value={contact.profile} onChange={updateContact} placeholder="yourbusiness.com" maxLength={200} inputMode="url" autoComplete="url" /></div>
           {/* Honeypot for bots — hidden from people and screen readers. The real website field is "profile". */}
           <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
             <label htmlFor="audit-website">Website</label><input type="text" id="audit-website" name="website" tabIndex={-1} autoComplete="off" />
           </div>
-          <p className="audit-consent">By submitting, you agree that CodeSquad may contact you about your audit request by phone or email.</p>
+          <p className="audit-consent">By submitting, you agree that CodeSquad may contact you about your assessment request by phone or email.</p>
           {state?.error ? <p className="inq-err" role="alert">{state.error}</p> : null}
           <SubmitButton />
           <BackButton onClick={() => goTo(step - 1)} />
@@ -144,6 +144,7 @@ export default function AuditForm() {
               ) : null}
             </div>
           </fieldset>
+          {step === 1 && <p className="audit-learner-link">Learning on your own? <a href={trainingPath + '#community'}>Join the free learner community</a>.</p>}
           {step > 1 ? <BackButton onClick={() => goTo(step - 1)} /> : null}
         </div>
       )}

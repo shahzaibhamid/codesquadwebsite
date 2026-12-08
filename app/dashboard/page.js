@@ -30,9 +30,9 @@ export default async function PostsPage({ searchParams }) {
         <div className="dash-tr dash-tr--head"><span>Title</span><span>Category</span><span>Date</span><span>Actions</span></div>
         {posts.map((p) => (
           <div className="dash-tr" key={p.slug}>
-            <span className="dash-td--title">{p.title}</span>
-            <span><span className="dash-pill">{p.cat}</span></span>
-            <span className="dash-muted">{p.date}</span>
+            <span data-label="Title" className="dash-td--title">{p.title}</span>
+            <span data-label="Category"><span className="dash-pill">{p.cat}</span></span>
+            <span data-label="Date" className="dash-muted">{p.date}</span>
             <span className="dash-actions">
               <a href={`/dashboard/edit/${p.slug}`}>Edit</a>
               <a href={`/blog/${p.slug}`} target="_blank" rel="noopener">View</a>

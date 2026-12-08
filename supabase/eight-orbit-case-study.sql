@@ -13,18 +13,17 @@ insert into medspa_case_studies (slug,name,cat,filter,tagline,img,body,published
 <p class="cs-study-intro">CodeSquad built Eight Orbit a two-stage computer vision pipeline and a real-time threshold engine. Together they find crop disease, water stress and nutrient imbalance across 18 pesticide-free fields and alert farm managers before problems spread.</p>
 <div class="cs-study-meta">
 <span>Services</span>
-<strong>Computer Vision · Threshold &amp; Alert Engines · IoT Data · Cloud Platform</strong>
+<strong>AI Automation · AI Video Creation</strong>
 </div>
 <div class="cs-study-hero__cta">
 <a class="cs-btn cs-btn--primary" href="https://calendly.com/code_squad/30min" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
 </div>
 </div>
 </header>
-<section class="cs-study-metrics" aria-label="Project highlights">
-<div class="cs-container cs-study-metrics__grid">
-<div><strong>1,500 acres</strong><span>18 active fields monitored by one platform</span></div>
-<div><strong>2,100+ sensors</strong><span>Soil, weather and aerial telemetry, triaged automatically</span></div>
-<div><strong>5 months</strong><span>Production MVP delivered in 10 Agile sprints</span></div>
+<section class="cs-study-metrics" aria-label="Services delivered">
+<div class="cs-container cs-study-metrics__grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))">
+<div><strong>AI Automation</strong><span>Automated crop monitoring and sensor alerts</span></div>
+<div><strong>AI Video Creation</strong><span>AI-assisted video production</span></div>
 </div>
 </section>
 <section class="cs-study-section">

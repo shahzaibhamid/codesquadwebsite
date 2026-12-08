@@ -1,7 +1,7 @@
 export default function MobileCta() {
   return (
     <div className="mcta">
-      <a href="/#contact" className="btn btn-dark">Book a Free Call →</a>
+      <a href="/inquiry" className="btn btn-dark">Get a Free Assessment</a>
     </div>
   );
 }

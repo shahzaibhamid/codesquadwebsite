@@ -28,9 +28,9 @@ export default async function CaseStudiesPage({ searchParams }) {
         <div className="dash-tr dash-tr--head"><span>Client</span><span>Category</span><span>Filter</span><span>Actions</span></div>
         {cases.map((c) => (
           <div className="dash-tr" key={c.slug}>
-            <span className="dash-td--title">{c.name}</span>
-            <span><span className="dash-pill">{c.cat}</span></span>
-            <span className="dash-muted">{c.filter}</span>
+            <span data-label="Client" className="dash-td--title">{c.name}</span>
+            <span data-label="Category"><span className="dash-pill">{c.cat}</span></span>
+            <span data-label="Filter" className="dash-muted">{c.filter}</span>
             <span className="dash-actions">
               <a href={`/dashboard/case-studies/edit/${c.slug}`}>Edit</a>
               <a href={`/case-studies/${c.slug}`} target="_blank" rel="noopener">Visit</a>
