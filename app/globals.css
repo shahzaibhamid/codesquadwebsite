@@ -2708,7 +2708,7 @@ h1 em,h2 em,h3 em,.display em,h1 .co-blue,h2 .co-blue,h1 .hl-teal,h1 .hl-blue,h2
    scrollbar sits in the clipped area */
 .rd-cal iframe{display:block;width:100%;max-width:none;height:100%;border:0}
 .rd-cal.is-tall iframe{width:calc(100% + 18px)}
-.rd-cal .calendly-inline-widget,.rd-cal>div:not(.rd-cal-ph){height:auto!important;min-width:0!important}
+.rd-cal>div:not(.rd-cal-ph){height:auto!important;min-width:0!important}
 .rd-cal-ph{position:absolute;inset:0;z-index:2;background:#fff;transition:opacity .45s ease,visibility 0s .45s}
 .rd-cal.is-ready .rd-cal-ph{opacity:0;visibility:hidden;pointer-events:none}
 /* skeleton of Calendly's month view (same positions), shown until the real calendar has rendered */

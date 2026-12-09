@@ -50,10 +50,10 @@ export default async function Page() {
       <section className="sec dark" id="contact">
         <div className="wrap sec-head center reveal" style={{ margin: '0 auto' }}>
           <span className="eyebrow">Ready to automate what slows you down?</span>
-          <h2 className="display">Book a free 30-minute call.</h2>
+          <h2 className="display">Get a free workflow assessment.</h2>
           <p style={{ marginBottom: '28px' }}>We&apos;ll map one workflow you can automate and show you exactly what it takes.</p>
           <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="https://calendly.com/code_squad/30min" target="_blank" rel="noopener noreferrer" className="btn btn-blue">Book a Free Call →</a>
+            <a href="/inquiry" className="btn btn-blue">Get a Free Assessment</a>
             <a href="/industry" className="btn btn-outline-light">Explore Industries</a>
           </div>
         </div>

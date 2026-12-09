@@ -1,5 +1,5 @@
 insert into medspa_case_studies (slug, name, cat, filter, tagline, img, body, published, ord)
-values ('eight-orbit-urban-farms', 'Eight Orbits Urban Forms', 'Motion Graphics, UGC & Automation', 'Architecture & Urban Design', '50+ enquiries generated, with follow-up in 60 seconds', '',
+values ('eight-orbit-urban-farms', 'Eight Orbits Urban Forms', 'Motion Graphics, UGC & Automation', 'Architecture & Urban Design', '50+ enquiries generated, with follow-up in 60 seconds', '/eight-orbit-hero.jpg',
 $body$<article class="cs-study">
   <header class="cs-study-hero">
     <div class="cs-container">
@@ -8,6 +8,9 @@ $body$<article class="cs-study">
       <h1>Eight Orbits Urban Forms</h1>
       <p class="cs-study-kicker">From static project presentations to 50+ enquiries for Eight Orbits Urban Forms.</p>
       <p class="cs-study-intro">Eight Orbits Urban Forms needed a way to show the scale and character of its designs beyond a static presentation. Its team also handled enquiries by hand. CodeSquad produced videos for presentations and social channels and connected incoming enquiries to the team’s CRM and email follow-up.</p>
+      <figure class="cs-study-inline-media">
+        <img src="/eight-orbit-hero.jpg" alt="Drone above rows of crops" width="1920" height="1072" />
+      </figure>
     </div>
   </header>
   <section class="cs-study-metrics" aria-label="Project results">

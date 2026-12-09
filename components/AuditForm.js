@@ -81,7 +81,13 @@ export default function AuditForm() {
       <div className="audit-card audit-done is-underway">
         <div className="audit-done__icon" aria-hidden="true">✓</div>
         <h2 className="audit-title" ref={headingRef} tabIndex={-1}>Your Assessment Request Is In!</h2>
-        <p className="audit-text">Thanks for sharing your business details. Our team will review your answers about {answers.service?.toLowerCase()} and contact you to discuss next steps.</p>
+        <p className="audit-text">Thanks for sharing your business details.</p>
+        {state.saved && (
+          <>
+            <p className="audit-text">Choose a time to discuss your assessment with Shahzaib Hamid on a free 30-minute call.</p>
+            <a className="btn btn-blue" href="https://calendly.com/code_squad/30min">Book a Call with Shahzaib Hamid</a>
+          </>
+        )}
       </div>
     );
   }

@@ -56,8 +56,7 @@ export default async function Page({ params }) {
                 <p>Have an idea worth building?</p>
                 <h2>Let’s turn your workflow into a system that scales.</h2>
                 <div className="cs-study-cta__actions">
-                  <a className="cs-btn cs-btn--primary" href="https://calendly.com/code_squad/30min" target="_blank" rel="noopener">Book a call <CallArrow /></a>
-                  <a className="cs-btn cs-btn--ghost" href="/inquiry">Send an inquiry</a>
+                  <a className="cs-btn cs-btn--primary" href="/inquiry">Get a Free Assessment <CallArrow /></a>
                 </div>
               </div>
             </section>

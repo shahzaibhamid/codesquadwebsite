@@ -411,68 +411,6 @@ export default function Scripts() {
       cleanups.push(() => observer.disconnect());
     }
 
-    // "Ready to build?" inline Calendly (tablet/desktop only; phones use the Book a Free Call button and load nothing).
-    // The card has a fixed height (the section never grows); longer Calendly views scroll inside with the scrollbar clipped.
-    // Prepare the widget shortly before it scrolls into view, without competing with the hero.
-    // The placeholder keeps a working link if the calendar cannot load.
-    const cal = document.querySelector('[data-calendly]');
-    if (cal && !cal.querySelector('iframe')) {
-      const url = cal.getAttribute('data-calendly') + '?hide_gdpr_banner=1&hide_event_type_details=1&hide_landing_page_details=1&primary_color=0fae9b';
-      const phoneMq = window.matchMedia('(max-width: 640px)');
-      let failTimer = 0, revealTimer = 0, started = false, frame = null, rendered = false;
-      const fail = () => { if (!rendered) cal.classList.add('is-failed'); };
-      const ready = () => {
-        clearTimeout(failTimer); clearTimeout(revealTimer); rendered = true;
-        cal.classList.add('is-ready');
-      };
-      // Calendly posts calendly.page_height once its page has rendered; ignore the tiny interim heights while it boots
-      on(window, 'message', (e) => {
-        if (!frame || e.source !== frame.contentWindow || !/^https:\/\/([\w-]+\.)?calendly\.com$/.test(e.origin)) return;
-        if (!e.data || e.data.event !== 'calendly.page_height') return;
-        const h = parseInt(e.data.payload && e.data.payload.height, 10);
-        if (h < 300) return;
-        cal.classList.toggle('is-tall', h > 612);
-        ready();
-      });
-      const mount = (target) => {
-        if (!window.Calendly || frame) return;
-        window.Calendly.initInlineWidget({ url, parentElement: target });
-        frame = target.querySelector('iframe');
-        if (frame) {
-          frame.setAttribute('title', 'Book a free 30-minute call with CodeSquad');
-          on(frame, 'load', () => { revealTimer = setTimeout(ready, 4000); });
-        }
-        failTimer = setTimeout(() => { if (!rendered) fail(); }, 15000);
-      };
-      const load = (target) => {
-        if (started || phoneMq.matches) return;
-        started = true;
-        ['https://assets.calendly.com', 'https://calendly.com'].forEach((href) => {
-          if (document.querySelector('link[rel="preconnect"][href="' + href + '"]')) return;
-          const l = document.createElement('link'); l.rel = 'preconnect'; l.href = href; document.head.appendChild(l);
-        });
-        if (window.Calendly) { mount(target); return; }
-        let s = document.querySelector('script[data-calendly-widget]');
-        if (!s) {
-          s = document.createElement('script');
-          s.src = 'https://assets.calendly.com/assets/external/widget.js';
-          s.async = true;
-          s.setAttribute('data-calendly-widget', '');
-          document.head.appendChild(s);
-        }
-        on(s, 'load', () => mount(target));
-        on(s, 'error', fail);
-      };
-      let nearCalendar = false;
-      const calendarObserver = new IntersectionObserver(([entry]) => {
-        nearCalendar = entry.isIntersecting;
-        if (nearCalendar) load(cal);
-      }, { rootMargin: '400px' });
-      calendarObserver.observe(cal);
-      on(phoneMq, 'change', () => { if (nearCalendar) load(cal); });
-      cleanups.push(() => { calendarObserver.disconnect(); clearTimeout(failTimer); clearTimeout(revealTimer); });
-    }
-
     // hero typing headline: types each word, pauses, deletes, loops; syncs the audience chips
     document.querySelectorAll('[data-typer]').forEach((typer) => {
       const textEl = typer.querySelector('.typer-text');
