@@ -87,7 +87,6 @@ export default function Footer() {
               <li><a href="/industry">Industries</a></li>
               <li><a href="/case-studies">Case Studies</a></li>
               <li><a href="/blog">Blog</a></li>
-              <li><a href="/#contact">Contact</a></li>
               <li><a href="/privacy-policy">Privacy Policy</a></li>
             </ul>
           </div>
@@ -121,6 +120,13 @@ export default function Footer() {
         <div className="cs-footer__bottom">
           <span>© 2026 CodeSquad. All rights reserved. · <a className="cs-footer__legal" href="/privacy-policy">Privacy Policy</a></span>
           <span>Built for scale — AI automation &amp; custom software.</span>
+          <nav className="founder-socials" aria-label="Follow Shahzaib Hamid">
+            <ul>
+              <li><a href="https://www.youtube.com/@shahzaibhamidphd">YouTube</a></li>
+              <li><a href="https://www.instagram.com/drshah.growth/">Instagram</a></li>
+              <li><a href="https://www.linkedin.com/in/shahzaibhamidphd/">LinkedIn</a></li>
+            </ul>
+          </nav>
           <a className="cs-footer__top" href="#header" aria-label="Back to top">Back to top <span aria-hidden="true">↑</span></a>
         </div>
        </div>

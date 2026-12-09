@@ -359,18 +359,18 @@
 /* motion graphics */
 .svc-media,.ind-card .m,.ind-hero-img,.hv-img,.case-visual{position:relative}
 .svc-media::after,.ind-card .m::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,58,143,0) 45%,rgba(10,14,26,.42));pointer-events:none}
-.sec.dark{position:relative;overflow:hidden}
+.sec.dark{
+  position:relative;
+  overflow:hidden;
+  background-color:#101c31;
+  background-image:linear-gradient(120deg,#101c31 0%,#193752 56%,#104447 100%);
+}
 .sec.dark>.wrap{position:relative;z-index:1}
 .sec.dark::before{content:"";position:absolute;top:-40%;left:-15%;width:70%;height:180%;background:radial-gradient(circle at center,rgba(15,174,155,.20),transparent 60%);filter:blur(30px);pointer-events:none;z-index:0;animation:auroraA 16s ease-in-out infinite alternate}
 .sec.dark::after{content:"";position:absolute;bottom:-40%;right:-15%;width:65%;height:170%;background:radial-gradient(circle at center,rgba(31,127,192,.16),transparent 60%);filter:blur(30px);pointer-events:none;z-index:0;animation:auroraB 20s ease-in-out infinite alternate}
 @keyframes auroraA{0%{transform:translate(0,0)}100%{transform:translate(35%,12%)}}
 @keyframes auroraB{0%{transform:translate(0,0)}100%{transform:translate(-30%,-10%)}}
 @media(prefers-reduced-motion:reduce){.sec.dark::before,.sec.dark::after{animation:none}}
-
-
-/* dark section imagery */
-:root{--sec-img:url("https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1400&q=55&auto=format&fit=crop")}
-.sec.dark{background-color:var(--ink);background-image:linear-gradient(rgba(7,9,14,.72),rgba(7,9,14,.8)),var(--sec-img,none);background-size:cover;background-position:center;background-repeat:no-repeat}
 
 
 /* svg icons */
@@ -1857,6 +1857,9 @@ h1.hero-title--typer{max-width:none;font-size:clamp(28px,3.6vw,48px);line-height
 .fd-list .fd-date{flex:none;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .fd-link{color:var(--accent-deep);font-weight:700}
 .fd-link:hover{text-decoration:underline}
+.founder-socials ul{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0;margin:0}
+.founder-socials a{display:inline-flex;align-items:center;min-height:32px;font-weight:600}
+.fd-hero .founder-socials a{color:var(--accent-deep);text-decoration:underline;text-underline-offset:4px}
 .dark .btn-dark.fd-cta{background:#fff;color:var(--ink)}
 @media(max-width:900px){.fd-hero{padding-top:110px}.fd-cols{grid-template-columns:1fr;gap:36px}}
 

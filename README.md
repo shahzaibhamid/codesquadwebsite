@@ -94,7 +94,7 @@ and `POST /api/meta-ads/refresh`, both admin-gated.
 - **Page copy & sections:** edit the matching file in `content/*.html`.
 - **Design tokens (colors, fonts):** the `:root` block at the top of `app/globals.css`.
 - **Hero video:** replace `public/hero.mp4`.
-- **Dark-section background image:** per-page `--sec-img` in each page's `page.js`.
+- Dark sections share a navy-to-teal gradient defined by `.sec.dark` in `app/globals.css`.
 
 ## Notes
 - Contact form still needs a Formspree ID: replace `your-form-id` in `content/home.html`.
