@@ -68,7 +68,7 @@ export default async function Page() {
                 data-cat={c.filter}
                 style={caseCats[0] === 'All' || c.filter === caseCats[0] ? undefined : { display: 'none' }}
               >
-                <div className="cs-scard__thumb"><Image src={c.img} alt={c.name} width={1000} height={625} sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 400px" unoptimized={!canOptimizeImage(c.img)} /></div>
+                {c.img && <div className="cs-scard__thumb"><Image src={c.img} alt={c.name} width={1000} height={625} sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 400px" unoptimized={!canOptimizeImage(c.img)} /></div>}
                 <div className="cs-scard__body">
                   <span className="cs-scard__tag">{c.cat}</span>
                   <h2>{c.tagline}</h2>

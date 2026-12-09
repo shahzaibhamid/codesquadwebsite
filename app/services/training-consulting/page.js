@@ -33,7 +33,7 @@ export default function TrainingConsulting() {
           <p className="eyebrow">Meet your trainer</p>
           <h2 className="display"><a href="/founder">Shahzaib Hamid</a></h2>
           <p><strong>{teachingProof}</strong></p>
-          <p>Shahzaib leads CodeSquad’s engineering team and teaches <a href="https://digiskills.pk/CourseDetails.aspx?Id=AIS501">AI Assisted Software Development (Vibe Coding)</a> at DigiSkills. In CodeSquad’s Claude workshops, he applies that experience to your team’s work, from choosing a first use case to reviewing the results together.</p>
+          <p>Shahzaib leads engineering at CodeSquad and helps developers at DigiSkills build software with Claude. In CodeSquad’s Claude workshops, he applies that experience to your team’s work, from choosing a first use case to reviewing the results together.</p>
         </div>
       </div>
     </section>

@@ -65,11 +65,12 @@
   },
   {
     "slug": "eight-orbit-urban-farms",
-    "name": "Eight Orbit Urban Farms",
-    "cat": "Computer Vision",
-    "filter": "Agriculture",
-    "tagline": "AI Crop Disease Detection & Real-Time Sensor Alerts at 1,500-Acre Scale",
-    "img": "/eight-orbit-hero.jpg"
+    "name": "Eight Orbits Urban Forms",
+    "cat": "Motion Graphics, UGC & Automation",
+    "filter": "Architecture & Urban Design",
+    "tagline": "50+ enquiries generated, with follow-up in 60 seconds",
+    "img": "",
+    "published": true
   },
   {
     "slug": "law-signal",

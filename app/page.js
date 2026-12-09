@@ -103,7 +103,7 @@ export default async function Home() {
             <img src="/founder.jpeg" alt="Shahzaib Hamid" width="800" height="800" loading="lazy" />
           </div>
           <div className="home-founder-story">
-            <p className="home-founder-bio">Shahzaib founded CodeSquad in 2021. He leads the engineering team that builds AI and automation systems for clients and trains their teams to run them. At DigiSkills, he teaches AI Assisted Software Development (Vibe Coding), helping beginners build, test, and deploy web apps with AI.</p>
+            <p className="home-founder-bio">Shahzaib founded CodeSquad in 2021. He leads the engineering team that builds AI and automation systems for clients and trains their teams to run them. At DigiSkills, he train beginners to use Claude to build software, create AI automations, and develop marketing and growth systems.</p>
             <ul className="home-founder-facts" aria-label="Training and team">
               <li><strong>{peopleTrained}</strong> people trained</li>
             </ul>

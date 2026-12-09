@@ -67,7 +67,7 @@ export default function Scripts() {
     // white nav text over dark heros (case-study detail, service pages, ...) until scrolled
     const darkPaths = ['/industry', '/blog', '/case-studies', '/inquiry'];
     const darkHero = darkPaths.indexOf(path) > -1 || path.startsWith('/case-studies/') || path.startsWith('/services/');
-    if (header) header.classList.toggle('header-on-dark', darkHero);
+    if (header) header.classList.toggle('header-on-dark', darkHero && !document.querySelector('.orbit-study'));
 
     /* mobile menu + dropdown */
     const menuBtn = document.getElementById('menuBtn');

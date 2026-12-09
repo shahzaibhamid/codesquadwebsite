@@ -91,8 +91,8 @@
       "summary": "Patient CRM and remote-monitoring system for physical therapy — lead capture, automated reconnect campaigns and real-time therapist dashboards."
     },
     "/case-studies/eight-orbit-urban-farms": {
-      "title": "Eight Orbit Urban Farms",
-      "summary": "Computer vision and IoT platform for a 1,500-acre pesticide-free farm — EfficientNetB5 disease classification, UNet + ResNet segmentation of drone imagery, and a Django threshold engine that turns 2,000+ soil/weather sensors and LightGBM forecasts into real-time dashboard alerts."
+      "title": "Eight Orbits Urban Forms",
+      "summary": "Motion graphics, creator-style videos and automated enquiry follow-up for an urban design studio. The project generated 50+ enquiries with a 60-second follow-up response time."
     },
     "/case-studies/law-signal": {
       "title": "Law Signal",

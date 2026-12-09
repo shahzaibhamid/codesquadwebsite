@@ -26,7 +26,7 @@ export default function InquiryPage() {
                 </div>
               </div>
               <p>Shahzaib founded CodeSquad in 2021 and leads its engineering team. He helps businesses decide where AI can save time, then works with his team to build custom software, automate repetitive tasks, and bring business data into one place.</p>
-              <p>He has trained {peopleTrained} people. He helps individuals use Claude to build software, create AI automations, and develop marketing and growth systems. He also trains business teams to run their own systems. At Superior University, his courses covered machine learning and computer vision.</p>
+              <p>He has trained {peopleTrained} people. He helps individuals use Claude to build software, create AI automations, and develop marketing and growth systems. He also trains business teams to build and run their own systems with Claude.</p>
               <a href="/founder">Meet Shahzaib <span aria-hidden="true">→</span></a>
             </div>
           </div>

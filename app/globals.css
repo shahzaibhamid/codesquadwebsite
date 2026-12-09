@@ -1803,7 +1803,50 @@ h1.hero-title--typer{max-width:none;font-size:clamp(28px,3.6vw,48px);line-height
 /* === founder page === */
 .fd-hero{padding-top:150px}
 .fd-glance{padding:56px 0}
-.fd-glance .metric{text-align:center}
+.fd-glance .num-grid{gap:12px;background:transparent;border:0;border-radius:0;overflow:visible}
+.fd-glance .metric{
+  text-align:center;
+  border:1px solid #335368;
+  border-radius:18px;
+  background:radial-gradient(ellipse at top right,#214b58,transparent 82%),linear-gradient(145deg,#182b48,#101d32);
+  box-shadow:0 8px 20px #10233b1a;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.fd-glance .metric .m-lab{color:#c4d2de}
+.fd-training{background:linear-gradient(180deg,#fff,#f4faf9)}
+.fd-training-heading{max-width:700px;margin:0 auto clamp(24px,4vw,42px);text-align:center}
+.fd-training-heading .display{margin:12px 0 0;text-wrap:balance}
+.fd-training-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fd-training-card{
+  padding:clamp(24px,4vw,44px);
+  border:1px solid #dce7ed;
+  border-radius:20px;
+  background:linear-gradient(145deg,#fff 30%,#edf8f5);
+  box-shadow:0 10px 24px #10233b0a;
+}
+.fd-training-card + .fd-training-card{background:linear-gradient(145deg,#fff 30%,#eef4fc)}
+.fd-training-card h3{margin:0 0 10px;font-size:clamp(20px,2.5vw,26px)}
+.fd-training-card p{margin:0;color:var(--muted)}
+.fd-training-action{margin-top:28px;text-align:center}
+.fd-training-action .btn{white-space:normal}
+.fd-work .out{
+  border-color:#dce7ed;
+  background:radial-gradient(ellipse at top right,#e4f5f1,transparent 76%),linear-gradient(145deg,#fff,#f5f8fc);
+  box-shadow:0 8px 20px #10233b0a;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.fd-work .out:hover,.fd-work .out:focus-within,.fd-glance .metric:hover{
+  border-color:#659b9c;
+  box-shadow:0 14px 30px #10233b24;
+  transform:translateY(-4px);
+}
+@media(max-width:760px){
+  .fd-training-layout{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .fd-work .out,.fd-glance .metric{transition:none}
+  .fd-work .out:hover,.fd-work .out:focus-within,.fd-glance .metric:hover{transform:none}
+}
 .fd-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .fd-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
 .fd-list li{display:flex;flex-direction:column;gap:3px;padding-bottom:14px;border-bottom:1px solid var(--line)}
@@ -3689,3 +3732,32 @@ a.co-chip{text-decoration:none;transition:color .2s,border-color .2s,background 
 }
 .sec.dark.founder-contact { background:#10182b; }
 .sec.dark.founder-contact::before,.sec.dark.founder-contact::after { content:none; }
+
+/* Eight Orbits uses a light, text-led case study layout. */
+body:has(.orbit-study) #header{
+  position:relative;
+  padding:14px 0;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+}
+body:has(.orbit-study) .mcta{display:none}
+body:has(.mcta):has(.orbit-study):not(:has(.audit-hero)){padding-bottom:0}
+.orbit-study .cs-study-hero{padding:clamp(26px,4vw,56px) 0 clamp(32px,5vw,68px)}
+.orbit-study .cs-study-back{margin-bottom:clamp(22px,3vw,38px)}
+.orbit-study .cs-study-hero h1{color:#182b42;font-size:clamp(40px,6vw,80px);line-height:1.02;letter-spacing:-.045em}
+.orbit-study .cs-study-kicker{margin:18px 0 12px;font-size:clamp(20px,2.3vw,30px);line-height:1.25}
+.orbit-study .cs-study-intro{max-width:68ch}
+.orbit-study .cs-study-section{padding:clamp(38px,6vw,76px) 0}
+.orbit-study .cs-study-heading h2{font-size:clamp(30px,4vw,54px)}
+.orbit-study .cs-study-capabilities{margin-top:24px;gap:18px}
+.orbit-study .cs-study-capabilities>div{padding:clamp(18px,2.5vw,30px);border:1px solid #d4e0e6;border-top:3px solid #34677d;border-radius:12px;background:#f7fafb}
+.orbit-study .cs-study-capabilities h3{margin:0 0 8px;color:#182b42}
+.orbit-study .cs-study-capabilities p{margin:0;line-height:1.6}
+.orbit-study .cs-study-cv__steps b{margin:0;padding:8px 0;color:#192e45;line-height:1.4}
+.orbit-study .cs-study-cv__steps li{padding-bottom:12px}
+.orbit-study .cs-study-cv__steps li:after{background:#b8c8d2}
+@media(max-width:800px){
+  .orbit-study .cs-study-split{gap:24px}
+  .orbit-study .cs-study-metrics__grid{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));padding-block:18px}
+  .orbit-study .cs-study-metrics__grid>div{padding:14px 10px}
+}

@@ -1,26 +1,5 @@
 [
   {
-    "slug": "eight-orbit-urban-farms",
-    "name": "Eight Orbit Urban Farms",
-    "headline": "Crop disease caught early across 1,500 acres and 2,100+ sensors",
-    "tag": "Agriculture · Computer Vision · IoT",
-    "summary": "A two-stage computer vision pipeline and a real-time threshold engine that find crop disease, water stress and nutrient imbalance across 18 pesticide-free fields, and alert farm managers before problems spread.",
-    "chips": [
-      "1,500 acres",
-      "2,100+ sensors",
-      "5-month MVP"
-    ],
-    "videoId": "",
-    "ceoImg": "https://qqxqwcnkyafwflxipmyn.supabase.co/storage/v1/object/public/medspa-uploads/clients/eight-orbit-ceo-1795000894284.webp",
-    "logo": "",
-    "quote": "We can bring field images and sensor readings together to spot disease, water stress and nutrient issues early. Our farm managers have one place to see alerts and decide where to act.",
-    "quoteStatus": "final",
-    "person": "Dr. Christina T. Igono",
-    "role": "Founder & CEO",
-    "location": "",
-    "img": "/eight-orbit-hero.jpg"
-  },
-  {
     "slug": "harmony-medspa-patient-growth-automation",
     "name": "Harmony Med Spa",
     "rating": 5,

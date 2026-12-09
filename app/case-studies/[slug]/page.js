@@ -32,7 +32,7 @@ export default async function Page({ params }) {
   const rendered = caseBody(html, item);
   const isDesigned = /class="cs-study"/.test(html);
   return (
-    <main id="top" className="cs-body cs-reader cs-reader--study">
+    <main id="top" className={`cs-body cs-reader cs-reader--study${item.slug === 'eight-orbit-urban-farms' ? ' orbit-study' : ''}`}>
       {isDesigned ? <div dangerouslySetInnerHTML={{ __html: rendered }} /> : (
         <div>
           <article className="cs-study">
