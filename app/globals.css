@@ -3592,13 +3592,13 @@ a.co-chip{text-decoration:none;transition:color .2s,border-color .2s,background 
 }
 .eng-training-offers strong { display: block; color: #fff; }
 
-.home-process-layout, .home-training-layout {
+.home-process-layout {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   column-gap: clamp(36px, 6vw, 88px);
   align-items: start;
 }
-.home-process-layout h2, .home-training-layout h2 {
+.home-process-layout h2 {
   margin: 0;
   font-size: clamp(2.3rem, 4.4vw, 4rem);
   text-wrap: balance;
@@ -3633,36 +3633,102 @@ a.co-chip{text-decoration:none;transition:color .2s,border-color .2s,background 
 }
 .home-process li h3 { margin: 0; font-size: 1.65rem; line-height: var(--marker); color: var(--ink); }
 .home-process li p { margin: .25rem 0 0; max-width: 48ch; color: var(--muted); }
-.home-training { background: #10182b; color: #fff; }
-.home-training-layout { grid-template-areas: "intro offers" "link offers"; row-gap: 1.75rem; }
-.home-training-intro { grid-area: intro; }
-.home-training-intro h2 { color: #fff; }
-.home-training-pitch { max-width: 43ch; margin: 1.25rem 0 0; color: #c7d6e6; line-height: 1.65; }
-.home-training-pitch strong {
-  display: block;
-  margin-bottom: .55rem;
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
-  line-height: 1.25;
-  color: #75dfcc;
+.home-training {
+  --font-display: var(--font-training-display, "Fraunces"), Georgia, serif;
+  padding: 56px 40px;
+  color: #f8fafc;
+  background:
+    radial-gradient(60% 60% at 20% 18%, rgba(37, 99, 235, .24), transparent 60%),
+    radial-gradient(52% 52% at 86% 26%, rgba(15, 174, 155, .16), transparent 60%),
+    linear-gradient(160deg, #0b1022 0%, #080b16 60%, #060810 100%);
 }
-.home-training-offers { grid-area: offers; margin: 0; border-top: 1px solid #485468; }
-.home-training-offers > div {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 1rem;
-  padding-block: clamp(20px, 2.5vw, 36px);
-  border-bottom: 1px solid #485468;
+.home-training-container { max-width: 1200px; margin: 0 auto; }
+.home-training-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
+.home-training-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.home-training-certification {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid rgba(37, 198, 182, .3);
+  border-radius: 999px;
+  background: rgba(15, 174, 155, .15);
+  color: #5eead4;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
 }
-.home-training-offers dt { font: 600 clamp(1.3rem, 2vw, 1.75rem)/1.25 var(--font-display); }
-.home-training-offers dd { margin: 0; color: #c7d6e6; line-height: 1.6; }
-.home-training-link { grid-area: link; justify-self: start; color: #89e4d5; text-decoration: underline; text-underline-offset: .3em; }
-.home-training-link:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.home-training-certification svg { width: 14px; height: 14px; flex-shrink: 0; color: #38d9c8; }
+.home-training-intro h2 { margin: 0; color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 44px; line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; }
+.home-training-subtitle { margin: 0; color: #38d9c8; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 21px; line-height: 1.3; text-wrap: balance; }
+.home-training-pitch { max-width: 42ch; margin: 0; color: #cbd5e1; font-size: 15.5px; line-height: 1.65; text-wrap: pretty; }
+.home-training-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #173a8f 0%, #1f7fc0 55%, #25c6b6 100%);
+  box-shadow: 0 14px 30px -10px rgba(37, 198, 182, .35);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+.home-training-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+.home-training-link:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.home-training-link:focus-visible { outline: 2px solid #5eead4; outline-offset: 5px; }
+.home-training-offers { margin: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 22px; background: rgba(255,255,255,.04); box-shadow: 0 30px 70px -30px rgba(0,0,0,.65); overflow: hidden; }
+.home-training-offers > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 28px; transition: background-color 150ms ease; }
+.home-training-offers > div + div { border-top: 1px solid rgba(255,255,255,.1); }
+.home-training-offers > div:hover { background: rgba(255,255,255,.03); }
+.home-training-offers dt { display: flex; align-items: center; align-self: start; gap: 12px; color: #fff; font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; }
+.home-training-offers dd { align-self: center; margin: 0; color: #cbd5e1; font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+.home-training-offer-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 10px; background: rgba(15,174,155,.15); color: #5eead4; border: 1px solid rgba(15,174,155,.25); }
+.home-training-offer-icon svg { width: 16px; height: 16px; }
+.home-training-offers > div:nth-child(2) .home-training-offer-icon { background: rgba(31,127,192,.2); color: #7dd3fc; border-color: rgba(31,127,192,.3); }
+.home-training-offers > div:nth-child(3) .home-training-offer-icon { background: rgba(59,130,246,.15); color: #93c5fd; border-color: rgba(59,130,246,.25); }
+.home-training-credentials { margin-top: 48px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.1); }
+.home-training-credentials > p { display: flex; align-items: center; gap: 8px; margin: 0; color: #94a3b8; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; }
+.home-training-credentials > p > span { width: 6px; height: 6px; border-radius: 50%; background: #38d9c8; }
+.home-training-certifiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; }
+.home-training-certifiers li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.04); color: #fff; font-size: 15px; font-weight: 600; letter-spacing: -.01em; transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease; }
+.home-training-certifiers li:hover { border-color: rgba(37,198,182,.5); background: rgba(255,255,255,.06); transform: translateY(-2px); }
+.home-training-certifier-icon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; background: rgba(255,255,255,.06); transition: color 150ms ease, background-color 150ms ease; }
+.home-training-certifier-icon svg { width: 18px; height: 18px; }
+.home-training-certifiers li:nth-child(3) svg, .home-training-certifiers li:nth-child(5) svg { width: 16px; height: 16px; }
+.home-training-certifiers li:hover .home-training-certifier-icon { background: rgba(15,174,155,.2); color: #5eead4; }
+@media (min-width: 640px) {
+  .home-training-intro h2 { font-size: 50px; }
+  .home-training-offers > div { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; }
+  .home-training-certifiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .home-training { padding: 64px; }
+}
+@media (min-width: 1024px) {
+  .home-training-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; }
+}
+@media (min-width: 1200px) {
+  .home-training-certifiers { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
 @media (max-width: 899px) {
-  .home-process-layout, .home-training-layout { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
-  .home-training-layout { grid-template-areas: "intro" "offers" "link"; }
+  .home-process-layout { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
 }
-@media (max-width: 540px) {
-  .home-training-offers > div { grid-template-columns: 1fr; gap: .5rem; }
+@media (max-width: 479px) {
+  .home-training { padding: 48px 20px; }
+  .home-training-certifiers li { padding: 12px 10px; gap: 8px; font-size: 14px; }
+  .home-training-certifier-icon { width: 28px; height: 28px; }
+  .home-training-offers > div { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-training .home-training-link,
+  .home-training .home-training-offers > div,
+  .home-training .home-training-certifiers li,
+  .home-training .home-training-certifier-icon { transition: none; }
+  .home-training .home-training-link:hover,
+  .home-training .home-training-certifiers li:hover { transform: none; }
 }
 
 .home-founder-layout {

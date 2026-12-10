@@ -1,4 +1,5 @@
-import { peopleTrained, teachingProof, trainingOffers, trainingPath } from '../lib/training';
+import HomeTraining from '../components/HomeTraining';
+import { peopleTrained, teachingProof } from '../lib/training';
 import { siteUrl } from '../lib/site-url';
 import JsonLd from '../components/JsonLd';
 import { homepageIdentity } from '../lib/structured-data';
@@ -56,20 +57,7 @@ export default async function Home() {
           <div dangerouslySetInnerHTML={{ __html: getContent('home-clients') }} />
         </section>
       </section>
-      <section className="sec home-training" id="training" aria-labelledby="training-heading">
-        <div className="wrap home-training-layout">
-          <div className="home-training-intro">
-            <h2 className="display" id="training-heading">Training &amp; Consulting</h2>
-            <p className="home-training-pitch"><strong>Train your team to use Claude and AI at work.</strong> Bring a recurring task to a hands-on workshop. We help your team turn it into a repeatable workflow they can run and review.</p>
-          </div>
-          <dl className="home-training-offers">
-            {trainingOffers.map(({ title, description }) => (
-              <div key={title}><dt>{title}</dt><dd>{description}</dd></div>
-            ))}
-          </dl>
-          <a className="home-training-link" href={trainingPath}>Explore Training &amp; Consulting <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </section>
+      <HomeTraining />
       <div dangerouslySetInnerHTML={{ __html: renderClientStories(cases) }} />
       <div dangerouslySetInnerHTML={{ __html: getContent('home-capabilities') }} />
       <section className="sec" id="process" aria-labelledby="process-heading">
