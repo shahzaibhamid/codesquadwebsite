@@ -1,3 +1,4 @@
+import TrainingCertifications from '../../../components/TrainingCertifications';
 import TrainingOffers from '../../../components/TrainingOffers';
 import { teachingProof, trainingDescription, trainingPath } from '../../../lib/training';
 
@@ -18,6 +19,7 @@ export default function TrainingConsulting() {
           <a className="btn btn-blue" href="/inquiry">Get a Free Assessment</a>
           <a href="#community">Learning on your own?</a>
         </div>
+        <TrainingCertifications />
       </div>
     </section>
     <section className="sec training-offers">

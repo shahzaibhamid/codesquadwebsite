@@ -1827,8 +1827,8 @@ h1.hero-title--typer{max-width:none;font-size:clamp(28px,3.6vw,48px);line-height
 .fd-training-card + .fd-training-card{background:linear-gradient(145deg,#fff 30%,#eef4fc)}
 .fd-training-card h3{margin:0 0 10px;font-size:clamp(20px,2.5vw,26px)}
 .fd-training-card p{margin:0;color:var(--muted)}
-.fd-training-action{margin-top:28px;text-align:center}
-.fd-training-action .btn{white-space:normal}
+.fd-training-action,.fd-work-action{margin-top:28px;text-align:center}
+.fd-training-action .btn,.fd-work-action .btn{white-space:normal}
 .fd-work .out{
   border-color:#dce7ed;
   background:radial-gradient(ellipse at top right,#e4f5f1,transparent 76%),linear-gradient(145deg,#fff,#f5f8fc);
@@ -1859,7 +1859,8 @@ h1.hero-title--typer{max-width:none;font-size:clamp(28px,3.6vw,48px);line-height
 .fd-link:hover{text-decoration:underline}
 .founder-socials ul{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0;margin:0}
 .founder-socials a{display:inline-flex;align-items:center;min-height:32px;font-weight:600}
-.fd-hero .founder-socials a{color:var(--accent-deep);text-decoration:underline;text-underline-offset:4px}
+.fd-hero-actions{align-items:center;margin-top:8px;gap:16px 24px}
+#founder.fd-hero .founder-socials a{color:var(--accent-deep);text-decoration:none}
 .dark .btn-dark.fd-cta{background:#fff;color:var(--ink)}
 @media(max-width:900px){.fd-hero{padding-top:110px}.fd-cols{grid-template-columns:1fr;gap:36px}}
 
@@ -3725,10 +3726,10 @@ a.co-chip{text-decoration:none;transition:color .2s,border-color .2s,background 
 @media (prefers-reduced-motion: reduce) {
   .home-training .home-training-link,
   .home-training .home-training-offers > div,
-  .home-training .home-training-certifiers li,
-  .home-training .home-training-certifier-icon { transition: none; }
+  .home-training-credentials .home-training-certifiers li,
+  .home-training-credentials .home-training-certifier-icon { transition: none; }
   .home-training .home-training-link:hover,
-  .home-training .home-training-certifiers li:hover { transform: none; }
+  .home-training-credentials .home-training-certifiers li:hover { transform: none; }
 }
 
 .home-founder-layout {
