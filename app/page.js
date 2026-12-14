@@ -1,4 +1,5 @@
 import HomeTraining from '../components/HomeTraining';
+import HomeEcosystem from '../components/HomeEcosystem';
 import { peopleTrained, teachingProof } from '../lib/training';
 import { siteUrl } from '../lib/site-url';
 import JsonLd from '../components/JsonLd';
@@ -58,8 +59,8 @@ export default async function Home() {
         </section>
       </section>
       <HomeTraining />
+      <HomeEcosystem />
       <div dangerouslySetInnerHTML={{ __html: renderClientStories(cases) }} />
-      <div dangerouslySetInnerHTML={{ __html: getContent('home-capabilities') }} />
       <section className="sec" id="process" aria-labelledby="process-heading">
         <div className="wrap">
           <div className="sec-head center reveal">
@@ -81,6 +82,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      <div dangerouslySetInnerHTML={{ __html: getContent('home-capabilities') }} />
       <section className="sec creambg home-founder" id="founder" aria-labelledby="home-founder-name">
         <div className="wrap home-founder-layout">
           <header className="home-founder-heading">

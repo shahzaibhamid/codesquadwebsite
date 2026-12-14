@@ -84,6 +84,7 @@ export default function Footer() {
             <h2>Pages</h2>
             <ul>
               <li><a href="/">Home</a></li>
+              <li><a href="/ai-ecosystem">AI Ecosystem</a></li>
               <li><a href="/industry">Industries</a></li>
               <li><a href="/case-studies">Case Studies</a></li>
               <li><a href="/blog">Blog</a></li>

@@ -9,6 +9,7 @@ export default function Header() {
         <nav className="nav-links" id="navLinks">
           <div className="nav-center">
             <a href="/">Home</a>
+            <a href="/ai-ecosystem">AI Ecosystem</a>
             <a href="/founder">Founder</a>
             <div className="nav-drop">
               <a href="/#capabilities" className="nav-drop-toggle">Services</a>
