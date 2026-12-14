@@ -1,13 +1,13 @@
-import WorkspacePreview from '../../components/ai-ecosystem/WorkspacePreview';
 import ReadinessCheck from '../../components/ai-ecosystem/ReadinessCheck';
+import ToolRotator from '../../components/ai-ecosystem/ToolRotator';
+import IncludedList from '../../components/ai-ecosystem/IncludedList';
 import JsonLd from '../../components/JsonLd';
 import stories from '../../lib/data/client-stories.json';
-import cases from '../../lib/data/case-studies.json';
 import { organization } from '../../lib/structured-data';
 import { siteUrl } from '../../lib/site-url';
 import {
-  ecosystemPath, ecosystemTitle, ecosystemDescription, heroPoints, platforms, phases, included,
-  fit, proof, engagements, faqs, proofStat,
+  ecosystemPath, ecosystemTitle, ecosystemDescription, heroPoints, phases, included,
+  fit, results, walkAway, proofStats, testimonialSlug, engagements, faqs, proofStat,
 } from '../../lib/aiEcosystem';
 
 export const metadata = {
@@ -41,49 +41,45 @@ const structuredData = {
   ],
 };
 
-const proofCards = proof.map((slug) => {
-  const story = stories.find((s) => s.slug === slug) || {};
-  const study = cases.find((c) => c.slug === slug) || {};
-  return { slug, name: story.name || study.name, cat: study.cat, headline: story.headline || study.tagline, img: study.img || story.img };
-}).filter((c) => c.name);
+const tools = ['Claude', 'ChatGPT', 'Gemini', 'Muse AI'];
+const quote = stories.find((s) => s.slug === testimonialSlug);
 
-const totalItems = included.reduce((n, g) => n + g.items.length, 0);
+function Kicker({ children }) {
+  return <p className="aie-kicker">{children}</p>;
+}
 
 export default function AiEcosystem() {
-  let itemNo = 0;
   return (
-    <main id="top" className="aie">
+    <main id="top" className="aie aie-page">
       <JsonLd data={structuredData} />
 
-      <section className="aie-hero">
-        <div className="wrap aie-hero-grid">
-          <div className="aie-hero-copy">
-            <p className="aie-kicker">AI Ecosystem · Your implementation partner</p>
-            <h1>Your AI, set up for <em>your business.</em> Your team runs the work.</h1>
-            <p className="aie-hero-lead">We turn the AI accounts your team already has into one shared workspace, set up with your company’s context, with your recurring work packaged as workflows anyone can run. Then we train the team until using it is routine.</p>
+      {/* Hero: statement first, details in one row underneath */}
+      <section className="aie-hero aie-hero--page">
+        <div className="wrap">
+          <p className="aie-pill">AI Ecosystem · Done-for-you AI setup</p>
+          <h1>Your <span className="aie-nowrap"><ToolRotator words={tools} />,</span> set up for <em>your business.</em> Your team runs the work.</h1>
+          <div className="aie-hero-row">
+            <p className="aie-hero-lead">We turn the AI accounts your team already pays for into one shared workspace that knows your company, with your recurring work packaged as workflows anyone can run.</p>
             <ul className="aie-hero-points">
               {heroPoints.map((p) => <li key={p}>{p}</li>)}
             </ul>
-            <div className="aie-hero-actions">
-              <a className="btn btn-blue" href="/inquiry">Get a Free Assessment</a>
-              <a className="aie-textlink" href="#score">Score one of your workflows</a>
-            </div>
-            <p className="aie-platforms"><span>Works with</span>{platforms.map((p) => <strong key={p}>{p}</strong>)}</p>
+            <a className="btn btn-blue" href="/inquiry">Get a Free Assessment</a>
           </div>
-          <WorkspacePreview />
         </div>
       </section>
 
-      <section className="aie-approach" aria-labelledby="aie-approach-h">
+      {/* Approach (dark) */}
+      <section className="aie-approach aie-approach--page" aria-labelledby="aie-approach-h">
         <div className="wrap">
-          <div className="aie-approach-top">
-            <p className="aie-kicker">Our approach</p>
-            <h2 id="aie-approach-h">Getting AI to do the task is the easy part. Getting your team to use it every week is the job.</h2>
-            <p>Most AI rollouts fail before or after the build: the wrong tasks get picked, or nobody changes how they work. So we spend as much time choosing the work and training the team as we do building it.</p>
+          <Kicker>How we work</Kicker>
+          <h2 id="aie-approach-h" className="aie-steps-title">Map. <span>Build.</span> <span>Adopt.</span></h2>
+          <div className="aie-approach-prose">
+            <p>Getting an AI tool to do a task is the easy part. <strong>The hard part is choosing the right work, and then getting the whole team to use what was built every week.</strong></p>
+            <p>That is why we spend as much time mapping your work and training your people as we do building. A workflow nobody opens is not a result, so we stay until it is part of how the team works.</p>
           </div>
           <ol className="aie-phases">
             {phases.map((p, i) => (
-              <li key={p.name} className="aie-phase reveal" data-i={i}>
+              <li key={p.name} className="aie-phase">
                 <span className="aie-phase-step">0{i + 1} · {p.name}</span>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
@@ -93,52 +89,23 @@ export default function AiEcosystem() {
         </div>
       </section>
 
+      {/* What's included: sticky phase index */}
       <section className="aie-sec aie-included" aria-labelledby="aie-included-h">
         <div className="wrap">
-          <div className="aie-head">
-            <p className="aie-kicker">What’s included</p>
+          <div className="aie-head aie-head--left">
+            <Kicker>What’s included</Kicker>
             <h2 id="aie-included-h">Everything it takes to go from blank chat to daily habit.</h2>
           </div>
-          {included.map((group) => (
-            <div key={group.phase} className="aie-inc-group">
-              <div className="aie-inc-phase">
-                <h3>{group.phase}</h3>
-              </div>
-              <ol className="aie-inc-list">
-                {group.items.map((item) => {
-                  itemNo += 1;
-                  return (
-                    <li key={item.title} className="reveal">
-                      <span className="aie-inc-n">{String(itemNo).padStart(2, '0')} / {String(totalItems).padStart(2, '0')}</span>
-                      <div>
-                        <h4>{item.title}</h4>
-                        <p>{item.text}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          ))}
+          <IncludedList groups={included} />
         </div>
       </section>
 
-      <section id="score" className="aie-sec aie-score" aria-labelledby="aie-score-h">
+      {/* Fit (alternate background) */}
+      <section className="aie-sec aie-alt" aria-labelledby="aie-fit-h">
         <div className="wrap">
-          <div className="aie-head">
-            <p className="aie-kicker">How we choose the work</p>
-            <h2 id="aie-score-h">Score one of your workflows</h2>
-            <p>In mapping we score every recurring task the same way. Try it on one of yours: four questions, about 30 seconds.</p>
-          </div>
-          <ReadinessCheck />
-        </div>
-      </section>
-
-      <section className="aie-sec aie-fit" aria-labelledby="aie-fit-h">
-        <div className="wrap">
-          <div className="aie-head">
-            <p className="aie-kicker">Is it right for you?</p>
-            <h2 id="aie-fit-h">Who we build this for</h2>
+          <div className="aie-head aie-head--left">
+            <Kicker>Is it right for you?</Kicker>
+            <h2 id="aie-fit-h">Who we build this for.</h2>
           </div>
           <div className="aie-fit-grid">
             <div className="aie-fit-col is-yes">
@@ -153,57 +120,110 @@ export default function AiEcosystem() {
         </div>
       </section>
 
-      <section className="aie-sec aie-engage-sec" aria-labelledby="aie-engage-h">
+      {/* Results */}
+      <section className="aie-sec aie-results" aria-labelledby="aie-results-h">
         <div className="wrap">
-          <div className="aie-head">
-            <p className="aie-kicker">Ways to work with us</p>
-            <h2 id="aie-engage-h">Start with one workflow or build the whole system.</h2>
-            <p>Everything is built in your own accounts and documented for your team, so nothing is locked to us. We quote after a free assessment, once we know how much work you want to change.</p>
+          <div className="aie-results-top">
+            <div className="aie-head aie-head--left">
+              <Kicker>Results</Kicker>
+              <h2 id="aie-results-h">What changes once it is live.</h2>
+              <p>An example from our client work: {results.client} moved {results.task.toLowerCase()} into one connected system.</p>
+            </div>
+            <p className="aie-results-big"><strong>{results.saved}</strong><span>hours saved<br />every week</span></p>
           </div>
-          <div className="aie-engage-grid">
-            {engagements.map((e) => (
-              <article key={e.name} className={`aie-engage${e.featured ? ' is-featured' : ''}`}>
-                <p className="aie-engage-fit">{e.fit}</p>
-                <h3>{e.name}</h3>
+          <dl className="aie-bars">
+            <div>
+              <dt>Before</dt>
+              <dd><i style={{ width: `${results.before.pct}%` }} /></dd>
+              <dd className="aie-bars-v">{results.before.value}</dd>
+            </div>
+            <div>
+              <dt>After</dt>
+              <dd><i className="is-after" style={{ width: `${results.after.pct}%` }} /></dd>
+              <dd className="aie-bars-v">{results.after.value}</dd>
+            </div>
+          </dl>
+          <p className="aie-results-src"><a className="aie-textlink" href={results.href}>Read the {results.client} case study</a></p>
+
+          <div className="aie-walk">
+            <Kicker>What you walk away with</Kicker>
+            <ul>{walkAway.map((w) => <li key={w}>{w}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Engagements (dark) */}
+      <section className="aie-approach aie-engage-sec" aria-labelledby="aie-engage-h">
+        <div className="wrap">
+          <div className="aie-engage-top">
+            <div>
+              <Kicker>Ways to work with us</Kicker>
+              <h2 id="aie-engage-h">Three ways to start.</h2>
+            </div>
+            <p>Some teams want to prove it on one workflow first. Others want the whole system built and rolled out. All three follow the same process and are built in your own accounts.</p>
+          </div>
+          <div className="aie-engage-list">
+            {engagements.map((e, i) => (
+              <article key={e.name} className={`aie-engage aie-engage--${i + 1}`}>
+                <div className="aie-engage-head">
+                  <p className="aie-engage-fit">{e.fit}</p>
+                  <h3>{e.name}</h3>
+                  <ul className="aie-engage-phases" aria-label="Phases included">
+                    {phases.map((p) => <li key={p.name} className={e.phases.includes(p.name) ? 'on' : ''}>{p.name}</li>)}
+                  </ul>
+                </div>
                 <p>{e.text}</p>
-                <ul className="aie-engage-phases" aria-label="Phases included">
-                  {phases.map((p) => <li key={p.name} className={e.phases.includes(p.name) ? 'on' : ''}>{p.name}</li>)}
-                </ul>
               </article>
             ))}
           </div>
+          <dl className="aie-terms">
+            <div>
+              <dt>Pricing</dt>
+              <dd>Every engagement starts with a free assessment. Once we know how many workflows you want to change and how much support your team needs, we send a fixed quote. No surprises later.</dd>
+            </div>
+            <div>
+              <dt>What you keep</dt>
+              <dd>Everything lives in your own AI accounts and tools: the workspace, the workflows, the guides. If you stop working with us, it all keeps running.</dd>
+            </div>
+          </dl>
           <p className="aie-engage-cta"><a className="btn btn-blue" href="/inquiry">Get a Free Assessment</a></p>
         </div>
       </section>
 
+      {/* Proof */}
       <section className="aie-sec aie-proof-sec" aria-labelledby="aie-proof-h">
         <div className="wrap">
-          <div className="aie-head">
-            <p className="aie-kicker">Client work</p>
+          <div className="aie-head aie-head--left">
+            <Kicker>Client work</Kicker>
             <h2 id="aie-proof-h">Built by the team that has trained {proofStat} people.</h2>
           </div>
-          <div className="aie-proof-grid">
-            {proofCards.map((c, i) => (
-              <a key={c.slug} href={`/case-studies/${c.slug}`} className="aie-proof reveal" data-i={i}>
-                {c.img && <img src={c.img} alt="" loading="lazy" decoding="async" width="640" height="400" />}
-                <div className="aie-proof-body">
-                  <p className="aie-proof-cat">{c.name}{c.cat ? ` · ${c.cat}` : ''}</p>
-                  <h3>{c.headline}</h3>
-                  <span className="aie-proof-more">Read the case study <span aria-hidden="true">→</span></span>
-                </div>
+          <div className="aie-stat-grid">
+            {proofStats.map((s) => (
+              <a key={s.slug} href={`/case-studies/${s.slug}`} className="aie-stat">
+                <span className="aie-stat-label">{s.label}</span>
+                <strong>{s.value}</strong>
+                <p>{s.text}</p>
               </a>
             ))}
           </div>
+          {quote && (
+            <figure className="aie-quote">
+              <blockquote>“{quote.quote}”</blockquote>
+              <figcaption>
+                {quote.ceoImg && <img src={quote.ceoImg} alt="" width="44" height="44" loading="lazy" />}
+                <span><strong>{quote.person}</strong>{[quote.role, quote.name].filter(Boolean).join(', ')}</span>
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
 
-      <section className="aie-sec aie-faq-sec" aria-labelledby="aie-faq-h">
+      {/* FAQ (alternate background) */}
+      <section className="aie-sec aie-alt aie-faq-sec" aria-labelledby="aie-faq-h">
         <div className="wrap aie-faq">
           <div className="aie-head aie-head--left">
-            <p className="aie-kicker">Questions</p>
-            <h2 id="aie-faq-h">Before you book</h2>
-            <p>Not sure yet? Our free assessment shows where your team stands with AI before you commit to anything.</p>
-            <a className="btn btn-blue" href="/inquiry">Get a Free Assessment</a>
+            <Kicker>Questions</Kicker>
+            <h2 id="aie-faq-h">Worth asking before you book.</h2>
           </div>
           <div className="aie-faq-list">
             {faqs.map(({ q, a }) => (
@@ -213,6 +233,18 @@ export default function AiEcosystem() {
               </details>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Closing: self-check instead of a hard sell */}
+      <section id="score" className="aie-sec aie-score" aria-labelledby="aie-score-h">
+        <div className="wrap">
+          <div className="aie-head aie-head--left">
+            <Kicker>Not sure where to start?</Kicker>
+            <h2 id="aie-score-h">Score one of your workflows first.</h2>
+            <p>Four questions, about 30 seconds, no sign-up. It is the same way we score tasks during mapping.</p>
+          </div>
+          <ReadinessCheck />
         </div>
       </section>
     </main>

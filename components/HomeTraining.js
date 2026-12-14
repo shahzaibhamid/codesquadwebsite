@@ -49,9 +49,9 @@ export default function HomeTraining() {
             </a>
           </div>
           <dl className="home-training-offers">
-            {trainingOffers.map(({ title, description }, index) => (
+            {trainingOffers.map(({ title, href, description }, index) => (
               <div key={title}>
-                <dt><span className="home-training-offer-icon">{offerIcons[index]}</span>{title}</dt>
+                <dt><span className="home-training-offer-icon">{offerIcons[index]}</span>{href ? <a href={href}>{title}</a> : title}</dt>
                 <dd>{description}</dd>
               </div>
             ))}

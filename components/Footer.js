@@ -94,6 +94,7 @@ export default function Footer() {
           <div>
             <h2>Solutions</h2>
             <ul>
+              <li><a href="/consultations">One-on-One Consultations</a></li>
               <li><a href="/services/ai-automation">AI &amp; Automation</a></li>
               <li><a href="/services/websites-software">Websites &amp; Software</a></li>
               <li><a href="/services/crm-integration">CRM &amp; Dashboards</a></li>

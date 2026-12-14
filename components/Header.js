@@ -16,6 +16,7 @@ export default function Header() {
               <button type="button" className="nav-disclosure" aria-label="Services submenu" aria-expanded="false" aria-controls="services-menu">&#9662;</button>
               <div className="nav-menu" id="services-menu">
                 <a href="/services/training-consulting">Claude Training &amp; Consulting</a>
+                <a href="/consultations">One-on-One Consultations</a>
                 <a href="/services/ai-automation">Claude &amp; AI Automation</a>
                 <a href="/services/websites-software">Websites &amp; Software</a>
                 <a href="/services/crm-integration">CRM &amp; Dashboards</a>
