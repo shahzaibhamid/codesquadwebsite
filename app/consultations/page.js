@@ -105,7 +105,7 @@ export default function Consultations() {
                 {session.get.map((g) => <li key={g}>{g}</li>)}
               </ul>
               <div className="cons-session-foot">
-                <span className="cons-session-price">{session.price || 'Pricing on request'}</span>
+                {session.price ? <span className="cons-session-price">{session.price}</span> : null}
                 <a className="btn btn-blue" href="#book">Book 60 min</a>
               </div>
             </article>
