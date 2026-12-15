@@ -1,4 +1,4 @@
-import { FEATURED_CASE_SLUGS, RESEARCH_CASE_SLUGS } from '../../lib/clientStories';
+import { RESEARCH_CASE_SLUGS } from '../../lib/clientStories';
 import { caseCats } from '../../lib/posts';
 import { getPublishedCases } from '../../lib/store';
 import Image from 'next/image';
@@ -9,6 +9,11 @@ export const metadata = {
   title: 'Software, Automation & Marketing Case Studies | CodeSquad',
   description: 'Production systems built for healthcare, physical appointment-based businesses, and e-commerce teams — designed around their needs.'
 };
+
+// Dashboard rows can spell a category differently ("Healthcare and wellness");
+// map them onto the filter button labels so every card is reachable by filter.
+const catKey = (s) => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/\s+/g, ' ').trim();
+const matchCaseCat = (value) => caseCats.find((c) => catKey(c) === catKey(value)) || value;
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -23,17 +28,15 @@ export default async function Page() {
     'energybits',
     'gengyveusa',
   ];
+  // Every published case study is listed: healthcare first, research last.
   const caseStudies = (await getPublishedCases())
-    .filter(c => !FEATURED_CASE_SLUGS.includes(c.slug) && !RESEARCH_CASE_SLUGS.has(c.slug))
-    .map((c) =>
-    c.slug === 'gengyveusa' ? { ...c, filter: healthcareFilter } : c
-  ).sort((a, b) => {
-    const aIndex = healthcareOrder.indexOf(a.slug);
-    const bIndex = healthcareOrder.indexOf(b.slug);
-    if (aIndex === -1) return bIndex === -1 ? 0 : 1;
-    if (bIndex === -1) return -1;
-    return aIndex - bIndex;
-  });
+    .map((c) => ({ ...c, filter: c.slug === 'gengyveusa' ? healthcareFilter : matchCaseCat(c.filter) }))
+    .sort((a, b) => rank(a) - rank(b));
+  function rank(c) {
+    const i = healthcareOrder.indexOf(c.slug);
+    if (i !== -1) return i;
+    return RESEARCH_CASE_SLUGS.has(c.slug) || c.filter === 'Research' ? 1000 : 100;
+  }
   return (
     <main id="top">
       <section className="cs-section cs-case-section title-navy" style={{ paddingBottom: '44px' }}>
