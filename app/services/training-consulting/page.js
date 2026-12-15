@@ -36,7 +36,7 @@ export default function TrainingConsulting() {
           <h2 className="display"><a href="/founder">Shahzaib Hamid</a></h2>
           <p><strong>{teachingProof}</strong></p>
           <p>Shahzaib leads engineering at CodeSquad and helps developers at DigiSkills build software with Claude. In CodeSquad’s Claude workshops, he applies that experience to your team’s work, from choosing a first use case to reviewing the results together.</p>
-          <p><a className="training-consult-link" href="/consultations">Book a one-on-one consultation with Shahzaib →</a></p>
+          <p><a className="training-consult-link" href="/consultations#book">Book a one-on-one consultation with Shahzaib →</a></p>
         </div>
       </div>
     </section>

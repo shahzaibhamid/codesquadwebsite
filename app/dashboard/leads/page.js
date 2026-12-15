@@ -75,7 +75,7 @@ export default async function LeadsPage({ searchParams }) {
                 <span data-label="Type" className="dash-clip" title={type}>{type}</span>
                 <span data-label="Service / Budget" className="dash-clip" title={serviceOrBudget}>{serviceOrBudget}</span>
                 <span data-label="Timeline" className="dash-clip" title={timeline}>{timeline}</span>
-                <span data-label="Quality" className="dash-pills"><span className="dash-pill">{l.source || '—'}</span>{p.lowIntent ? <span className="dash-pill dash-pill--low">{p.lowIntent}</span> : null}{p.tags.map((t) => <span key={t} className="dash-pill">{t}</span>)}</span>
+                <span data-label="Quality" className="dash-pills"><span className="dash-pill">{l.source || '—'}</span>{p.lowIntent ? <span className="dash-pill dash-pill--low">{p.lowIntent}</span> : null}{p.stage ? <span className="dash-pill" title={p.focus?.length ? `Focus: ${p.focus.join(', ')}` : undefined}>{p.stage} · {p.score}/100</span> : null}{p.tags.map((t) => <span key={t} className="dash-pill">{t}</span>)}</span>
                 <span data-label="Date" className="dash-muted">{l.date || '—'}</span>
                 <span className="dash-actions">
                   <form action={deleteLeadAction}><input type="hidden" name="id" value={l.id ?? ''} /><button type="submit" className="dash-del">Delete</button></form>

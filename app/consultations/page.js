@@ -1,9 +1,11 @@
 import JsonLd from '../../components/JsonLd';
 import TrainingCertifications from '../../components/TrainingCertifications';
+import ConsultForm from '../../components/ConsultForm';
+import VideoReview from '../../components/VideoReview';
 import { organization } from '../../lib/structured-data';
 import { siteUrl } from '../../lib/site-url';
 import {
-  consultPath, consultTitle, consultDescription, freeCallUrl, heroPoints, sessions, topics, steps, profile, faqs,
+  consultPath, consultTitle, consultDescription, heroPoints, session, proofCases, topics, steps, profile, faqs,
 } from '../../lib/consultations';
 
 export const metadata = {
@@ -37,11 +39,7 @@ const structuredData = {
       serviceType: 'AI consulting',
       provider: { '@id': person['@id'] },
       brand: organization,
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Consultation sessions',
-        itemListElement: sessions.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: `${s.name} (${s.length})`, description: s.text } })),
-      },
+      offers: { '@type': 'Offer', itemOffered: { '@type': 'Service', name: `${session.name} (${session.length})`, description: session.text } },
     },
     {
       '@type': 'FAQPage',
@@ -51,7 +49,6 @@ const structuredData = {
   ],
 };
 
-const external = (href) => /^https?:/.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
 export default function Consultations() {
   return (
@@ -61,15 +58,14 @@ export default function Consultations() {
       <section className="aie-hero cons-hero">
         <div className="wrap aie-hero-grid">
           <div className="aie-hero-copy">
-            <p className="aie-kicker">One-on-One Consultations</p>
+            <p className="aie-kicker">Executive Consultations</p>
             <h1>One-on-one AI advice from someone who <em>builds, consults and teaches.</em></h1>
             <p className="aie-hero-lead">Book focused time with Shahzaib Hamid, founder of CodeSquad, PhD in Applied AI and trainer to {profile.stats[0].value} people. Bring a real question about AI tools, automation or your team’s rollout, and leave with a clear next step.</p>
             <ul className="aie-hero-points">
               {heroPoints.map((p) => <li key={p}>{p}</li>)}
             </ul>
             <div className="aie-hero-actions">
-              <a className="btn btn-blue" href="#sessions">Choose a session</a>
-              <a className="aie-textlink" href="#profile">Meet Shahzaib</a>
+              <a className="btn btn-blue" href="#book">Book a 60-minute session</a>
             </div>
           </div>
 
@@ -94,37 +90,48 @@ export default function Consultations() {
       <section className="aie-sec cons-sessions" id="sessions" aria-labelledby="sessions-heading">
         <div className="wrap">
           <div className="aie-head">
-            <p className="aie-kicker">Sessions</p>
-            <h2 id="sessions-heading">Pick the session that fits your question</h2>
-            <p>Every session is one-on-one with Shahzaib over video, and every session ends with a clear next step.</p>
+            <p className="aie-kicker">The session</p>
+            <h2 id="sessions-heading">One focused hour with Shahzaib</h2>
+            <p>One-on-one over video, built around your question, with a written follow-up after the call.</p>
           </div>
-          <div className="cons-session-grid">
-            {sessions.map((s) => (
-              <article key={s.id} className={`cons-session${s.featured ? ' is-featured' : ''}`}>
-                {s.featured && <span className="cons-session-flag">Recommended</span>}
-                <p className="aie-engage-fit">{s.fit}</p>
-                <div className="cons-session-title">
-                  <h3>{s.name}</h3>
-                  <span className="cons-session-length">{s.length}</span>
-                </div>
-                <p>{s.text}</p>
-                <ul className="cons-session-get">
-                  {s.get.map((g) => <li key={g}>{g}</li>)}
-                </ul>
-                <div className="cons-session-foot">
-                  <span className="cons-session-price">{s.price || 'Pricing on request'}</span>
-                  <a className={`btn ${s.featured ? 'btn-blue' : 'btn-dark'}`} href={s.bookingUrl} {...external(s.bookingUrl)}>Book {s.length.split(' ')[0]} min</a>
-                </div>
-              </article>
-            ))}
+          <div className="cons-offer">
+            <article className="cons-session is-featured">
+              <div className="cons-session-title">
+                <h3>{session.name}</h3>
+                <span className="cons-session-length">{session.length}</span>
+              </div>
+              <p>{session.text}</p>
+              <ul className="cons-session-get">
+                {session.get.map((g) => <li key={g}>{g}</li>)}
+              </ul>
+              <div className="cons-session-foot">
+                <span className="cons-session-price">{session.price || 'Pricing on request'}</span>
+                <a className="btn btn-blue" href="#book">Book 60 min</a>
+              </div>
+            </article>
+            <div className="cons-topics cons-topics--side">
+              <h3>Good questions to bring</h3>
+              <ul>
+                {topics.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="cons-topics">
-            <h3>Good questions to bring</h3>
-            <ul>
-              {topics.map((t) => <li key={t}>{t}</li>)}
-            </ul>
+      <section className="aie-sec cons-book" id="book" aria-labelledby="book-heading">
+        <div className="wrap cons-book-grid">
+          <div className="cons-book-intro">
+            <p className="aie-kicker">Book your session</p>
+            <h2 id="book-heading">Before we meet, Shahzaib would like to know a little about you</h2>
+            <p>Two quick questions so he can come prepared and spend the hour on what matters to you. Then pick a time that suits you.</p>
+            <ol className="cons-book-steps">
+              <li>Answer 2 short questions</li>
+              <li>Pick a time on Calendly</li>
+              <li>Meet Shahzaib on video</li>
+            </ol>
           </div>
+          <ConsultForm />
         </div>
       </section>
 
@@ -162,47 +169,34 @@ export default function Consultations() {
         </div>
       </section>
 
-      <section className="aie-sec cons-record" aria-labelledby="record-heading">
+      <section className="aie-sec cons-proof" id="results" aria-labelledby="results-heading">
         <div className="wrap">
-          <div className="aie-head aie-head--left">
-            <p className="aie-kicker">Track record</p>
-            <h2 id="record-heading">Ten years of researching, training and building AI</h2>
+          <div className="aie-head">
+            <p className="aie-kicker">Client results</p>
+            <h2 id="results-heading">Real results, in our clients’ own words</h2>
+            <p>Two systems Shahzaib’s team built, what changed, and what the owners say about it.</p>
           </div>
-          <div className="cons-record-grid">
-            <div>
-              <h3 className="cons-record-h">Experience</h3>
-              <ol className="cons-timeline">
-                {profile.experience.map((e) => (
-                  <li key={e.title + e.org}>
-                    <span className="cons-timeline-years">{e.years}</span>
-                    <div>
-                      <h4>{e.title} <span>· {e.org}</span></h4>
-                      <p>{e.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div>
-              <h3 className="cons-record-h">Education</h3>
-              <ol className="cons-timeline">
-                {profile.education.map((e) => (
-                  <li key={e.title}>
-                    <span className="cons-timeline-years">{e.years}</span>
-                    <div><h4>{e.title}</h4></div>
-                  </li>
-                ))}
-              </ol>
-              <div className="cons-follow">
-                <h3 className="cons-record-h">Follow Shahzaib</h3>
-                <ul>
-                  {profile.social.map((s) => (
-                    <li key={s.name}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a></li>
-                  ))}
-                </ul>
-                <a className="aie-textlink" href="/founder">Read the full founder profile</a>
-              </div>
-            </div>
+          <div className="cons-proof-grid">
+            {proofCases.map((c) => (
+              <article key={c.name} className="cons-case">
+                <VideoReview id={c.videoId} title={`${c.person}, ${c.name}, on working with CodeSquad`} />
+                <div className="cons-case-body">
+                  <p className="cons-case-tag">{c.tag}</p>
+                  <h3>{c.name}</h3>
+                  <ul className="cons-case-metrics">
+                    {c.metrics.map((m) => <li key={m.label}><b>{m.value}</b><span>{m.label}</span></li>)}
+                  </ul>
+                  <figure className="cons-case-quote">
+                    <blockquote>“{c.quote}”</blockquote>
+                    <figcaption>
+                      <img src={c.personImg} width="44" height="44" alt="" loading="lazy" decoding="async" />
+                      <span><strong>{c.person}</strong>{c.name}</span>
+                    </figcaption>
+                  </figure>
+                  <a className="aie-textlink" href={c.href}>Read the {c.name} case study</a>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -231,9 +225,6 @@ export default function Consultations() {
           <div className="aie-head aie-head--left">
             <p className="aie-kicker">Questions</p>
             <h2 id="faq-heading">Before you book</h2>
-            <p>Ready when you are. Choose a session, or start with a free call if you are not sure yet.</p>
-            <a className="btn btn-blue" href="#sessions">Choose a session</a>
-            <p className="cons-free"><a className="aie-textlink" href={freeCallUrl} target="_blank" rel="noopener noreferrer">Book a free 30-minute call instead</a></p>
           </div>
           <div className="aie-faq-list">
             {faqs.map(({ q, a }) => (

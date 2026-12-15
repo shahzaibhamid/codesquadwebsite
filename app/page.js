@@ -1,5 +1,6 @@
 import HomeTraining from '../components/HomeTraining';
 import HomeEcosystem from '../components/HomeEcosystem';
+import HomeConsult from '../components/HomeConsult';
 import { peopleTrained, teachingProof } from '../lib/training';
 import { siteUrl } from '../lib/site-url';
 import JsonLd from '../components/JsonLd';
@@ -60,6 +61,7 @@ export default async function Home() {
       </section>
       <HomeTraining />
       <HomeEcosystem />
+      <HomeConsult />
       <div dangerouslySetInnerHTML={{ __html: renderClientStories(cases) }} />
       <section className="sec" id="process" aria-labelledby="process-heading">
         <div className="wrap">
