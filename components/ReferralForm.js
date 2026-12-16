@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
-import { submitReferralAction } from '../app/r/actions';
+import { submitReferralAction } from '../app/discussion/actions';
 import { referralHelpOptions, referralCalendlyUrl, referralContact } from '../lib/referrals';
 
 function SubmitButton() {

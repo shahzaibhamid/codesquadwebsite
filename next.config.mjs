@@ -6,6 +6,8 @@ const nextConfig = {
   images: { unoptimized: true, remotePatterns: remoteImagePatterns, minimumCacheTTL: 86400 },
   async redirects() {
     return [
+      // The Harmony referral page moved to a shorter link.
+      { source: '/r/harmony', destination: '/discussion', statusCode: 301 },
       // The all-services hub page was removed; the homepage lists every service.
       { source: '/services', destination: '/#capabilities', statusCode: 301 },
       // The process page was removed.
