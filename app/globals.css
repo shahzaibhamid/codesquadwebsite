@@ -2045,7 +2045,7 @@ h1.hero-title--outcome{max-width:18ch;font-size:clamp(30px,4.2vw,54px);line-heig
   .sec.dark .inquiry-hero .inquiry-intro{margin-bottom:0}
   .audit-hero.inquiry-hero:has(.is-underway){grid-template-areas:"form"}
   /* The form is this page's call to action; the sticky bar would cover its buttons. */
-  body:has(.audit-hero) .mcta{display:none}
+  body:has(.audit-hero) .mcta,body:has(.inq-focus) .mcta{display:none}
   /* Past the first question on small screens, lead with the question. */
   .audit-hero:has(.is-underway) .audit-hero__head,.audit-hero:has(.is-underway) .audit-path__title,.audit-hero:has(.is-underway) .audit-path{display:none}
   .audit-hero:has(.is-underway) .audit-alt{margin-top:0}
@@ -3798,7 +3798,7 @@ a.co-chip{text-decoration:none;transition:color .2s,border-color .2s,background 
   .nav-links.open .nav-cta{margin-top:16px}
   .nav-links.open .nav-disclosure{color:var(--ink);min-width:44px;min-height:44px}
   .mcta{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
-  body:has(.mcta):not(:has(.audit-hero)){padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  body:has(.mcta):not(:has(.audit-hero)):not(:has(.inq-focus)){padding-bottom:calc(80px + env(safe-area-inset-bottom))}
   .dash-tr--leads{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dash-tr--head.dash-tr--leads{display:none}
   .dash-tr--leads [data-label]{min-width:0;overflow-wrap:anywhere;white-space:normal}
@@ -4501,3 +4501,84 @@ html:not(.js) .cap-area,html:not(.js) .cap-dot{opacity:1}
   .nav-cta{gap:6px}
   .nav-links .nav-cta .btn{padding:9px 11px;font-size:13px}
 }
+/* ===== Referral landing pages (/r/<slug>) ===== */
+.ref-page{display:grid;place-items:center;min-height:100svh;padding:clamp(16px,3vw,40px);background:radial-gradient(900px 520px at 0% 0%,rgba(30,79,160,.16),transparent 65%),radial-gradient(800px 480px at 100% 100%,rgba(63,214,198,.16),transparent 65%),linear-gradient(135deg,#eaf1fc 0%,#e4eefb 50%,#e6f5f6 100%)}
+.ref-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);width:100%;max-width:1160px;overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 30px 80px -40px rgba(13,27,62,.45)}
+.ref-intro{position:relative;display:flex;flex-direction:column;gap:18px;padding:clamp(28px,4vw,56px) clamp(24px,4vw,56px) 200px;overflow:hidden;background:linear-gradient(160deg,#0D1B3E 0%,#13306b 100%);color:#C3CEE3}
+.ref-logo img{width:auto;height:34px}
+.ref-intro h1{margin:24px 0 0;color:#fff;font-family:var(--font-display);font-size:clamp(44px,5.4vw,72px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.ref-intro h1 em{display:block;color:#3FD6C6;font-style:italic}
+.ref-intro p{margin:0;font-size:17px;line-height:1.65}
+.ref-intro .ref-lead{color:#fff;font-size:19px}
+.ref-people{display:grid;gap:14px;margin-top:8px}
+.ref-person{display:flex;align-items:center;gap:12px;color:#C3CEE3;font-size:14px;text-decoration:none}
+.ref-person img{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover;background:#fff}
+.ref-person span{display:grid;line-height:1.35}
+.ref-person b{color:#fff;font-size:16px}
+.ref-person--by{width:max-content;max-width:100%;padding:6px 14px 6px 6px;border:1px solid rgba(195,206,227,.25);border-radius:999px;background:rgba(255,255,255,.06);font-size:13px}
+.ref-person--by img{width:36px;height:36px}
+.ref-person--by span{display:block}
+.ref-person--by b{font-size:13px}
+.ref-person--by:hover{border-color:#3FD6C6}
+.ref-art{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto}
+.ref-art__trail{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:6 8}
+.ref-art__plane{fill:#3FD6C6}
+.ref-art__plane-fold{fill:#1aa898}
+.ref-art__sun{fill:rgba(63,214,198,.28)}
+.ref-art__wave{fill:#1e4fa0}
+.ref-art__wave--back{fill:#18408a}
+.ref-form-panel{padding:clamp(28px,4vw,56px)}
+.ref-form-panel h2{margin:0 0 8px;color:var(--ink);font-family:var(--font-display);font-size:clamp(30px,3.2vw,42px);line-height:1.1;letter-spacing:-.02em}
+.ref-sub{margin:0 0 26px;color:var(--muted);font-size:16px}
+.ref-form{display:grid;gap:18px}
+.ref-field{display:grid;gap:8px}
+.ref-field label{color:var(--ink);font-size:15px;font-weight:600}
+.ref-field label span{color:var(--muted);font-size:13px;font-weight:500}
+.ref-field input,.ref-field select,.ref-field textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:#fafaf8;color:var(--ink);font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s,background .15s}
+.ref-field textarea{min-height:88px;resize:vertical}
+.ref-field input:focus,.ref-field select:focus,.ref-field textarea:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+.ref-submit{justify-content:center;width:100%;margin-top:4px;padding-block:15px;font-size:16px}
+.ref-note{margin:0;color:var(--muted);font-size:13px;text-align:center}
+.ref-done{display:grid;gap:14px;justify-items:start}
+.ref-done__icon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--grad);color:#fff;font-size:24px;font-weight:700}
+.ref-done h2{margin:0;font-size:clamp(24px,2.4vw,30px);line-height:1.2}
+.ref-done h2:focus{outline:none}
+.ref-done p{margin:0;color:var(--muted);line-height:1.6}
+.ref-other-toggle{padding:0;border:0;background:none;color:var(--accent-deep);font:inherit;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.ref-other{width:100%;padding:16px;border-radius:12px;background:var(--cream)}
+.ref-other p+p{margin-top:6px}
+.ref-other a{color:var(--accent-deep);font-weight:700}
+@media (max-width:860px){
+  .ref-card{grid-template-columns:1fr}
+  .ref-intro{padding-bottom:150px}
+  .ref-intro h1{margin-top:12px}
+}
+/* ===== /inquiry: form-first layout ===== */
+.inq-sec.inq-focus-sec{min-height:100svh;padding-top:104px;padding-bottom:40px}
+.inq-focus{display:grid;justify-items:center;gap:20px;max-width:960px}
+.inq-focus__head{text-align:center}
+.inq-focus__head h1{margin:0 0 8px;color:#fff;font-family:var(--font-display);font-size:clamp(28px,3vw,38px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.inq-focus__head p{margin:0;color:rgba(195,206,227,.8);font-size:16px}
+.inq-focus__form{width:100%;max-width:720px}
+.inq-focus__form .audit-card{padding:clamp(24px,3.4vw,40px);box-shadow:0 30px 80px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+.inq-focus__form .audit-options>button.audit-opt{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.inq-focus__form .audit-options>button.audit-opt::after{content:"›";color:var(--muted);font-size:20px;line-height:1;transition:transform .15s,color .15s}
+.inq-focus__form .audit-options>button.audit-opt:hover::after{color:var(--accent-deep);transform:translateX(3px)}
+.inq-focus__trust{display:grid;justify-items:center;gap:12px;width:100%;max-width:720px;opacity:.72;transition:opacity .2s}
+.inq-focus__trust:hover{opacity:1}
+.inq-focus__founder{margin:0;display:flex;align-items:center;gap:10px;color:rgba(195,206,227,.9);font-size:13px;text-decoration:none}
+.inq-focus__founder img{width:28px;height:28px;flex:none;border-radius:50%;object-fit:cover}
+.inq-focus__founder b{color:#fff;font-weight:600}
+.inq-focus__reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin:0;padding:0;list-style:none}
+.inq-focus__reviews li{display:grid;gap:4px;padding:12px 14px;border:1px solid rgba(195,206,227,.12);border-radius:12px;font-size:12.5px;line-height:1.45}
+.inq-focus__stars{color:#fbbf24;font-size:11px;letter-spacing:1px}
+.inq-focus__quote{color:rgba(195,206,227,.85);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.inq-focus__reviews a{color:rgba(195,206,227,.6);font-size:12px;text-decoration:none}
+.inq-focus__reviews a:hover{color:#fff}
+@media (max-width:760px){
+  .inq-sec.inq-focus-sec{padding-top:96px}
+  .inq-focus__reviews{grid-template-columns:1fr}
+}
+/* Once someone starts answering, only the form remains in view */
+.inq-focus:has(.is-underway) .inq-focus__trust{display:none}
+.cons-free{margin-top:18px}

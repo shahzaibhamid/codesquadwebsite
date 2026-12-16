@@ -5,7 +5,7 @@ import VideoReview from '../../components/VideoReview';
 import { organization } from '../../lib/structured-data';
 import { siteUrl } from '../../lib/site-url';
 import {
-  consultPath, consultTitle, consultDescription, heroPoints, session, proofCases, topics, steps, profile, faqs,
+  consultPath, consultTitle, consultDescription, freeCallUrl, heroPoints, session, proofCases, topics, steps, profile, faqs,
 } from '../../lib/consultations';
 
 export const metadata = {
@@ -225,6 +225,9 @@ export default function Consultations() {
           <div className="aie-head aie-head--left">
             <p className="aie-kicker">Questions</p>
             <h2 id="faq-heading">Before you book</h2>
+            <p>Ready when you are. Book your hour, or start with a free call if you are not sure yet.</p>
+            <a className="btn btn-blue" href="#book">Book a 60-minute session</a>
+            <p className="cons-free"><a className="aie-textlink" href={freeCallUrl} target="_blank" rel="noopener noreferrer">Book a free 30-minute call instead</a></p>
           </div>
           <div className="aie-faq-list">
             {faqs.map(({ q, a }) => (
