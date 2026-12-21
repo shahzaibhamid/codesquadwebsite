@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { retargetCta } from '../../../lib/cta';
 import { canOptimizeImage } from '../../../lib/image-config.mjs';
 import { caseBody } from '../../../lib/reader-content';
 import { notFound } from 'next/navigation';
@@ -29,7 +30,7 @@ export default async function Page({ params }) {
   // Designed case studies store their full layout (<article class="cs-study">…). Bodies
   // copied from the old case_studies table are plain text sections, so wrap those in the
   // same hero + CTA layout instead of dropping them under the fixed header unstyled.
-  const rendered = caseBody(html, item);
+  const rendered = retargetCta(caseBody(html, item));
   const isDesigned = /class="cs-study"/.test(html);
   return (
     <main id="top" className={`cs-body cs-reader cs-reader--study${item.slug === 'eight-orbit-urban-farms' ? ' orbit-study' : ''}`}>
@@ -56,7 +57,7 @@ export default async function Page({ params }) {
                 <p>Have an idea worth building?</p>
                 <h2>Let’s turn your workflow into a system that scales.</h2>
                 <div className="cs-study-cta__actions">
-                  <a className="cs-btn cs-btn--primary" href="/inquiry">Get a Free Assessment <CallArrow /></a>
+                  <a className="cs-btn cs-btn--primary" href="/inquiry">Book a free discussion <CallArrow /></a>
                 </div>
               </div>
             </section>

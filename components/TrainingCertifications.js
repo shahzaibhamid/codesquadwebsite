@@ -1,3 +1,7 @@
+// `course`: the course or certificate name shown under each logo. Left empty until the
+// names are confirmed; an empty course shows the logo and name only.
+const courses = { Claude: '', OpenAI: '', Microsoft: '', Stanford: '', Harvard: '', Google: '' };
+
 const certifiers = [
   { name: 'Claude', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
     <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M8.17 2.76l7.66 18.48M21.24 8.17L2.76 15.83M15.83 2.76L8.17 21.24M21.24 15.83L2.76 8.17" />
@@ -33,7 +37,7 @@ export default function TrainingCertifications() {
         {certifiers.map(({ name, icon }) => (
           <li key={name}>
             <span className="home-training-certifier-icon">{icon}</span>
-            <span>{name}</span>
+            <span>{name}{courses[name] ? <small className="home-training-course">{courses[name]}</small> : null}</span>
           </li>
         ))}
       </ul>

@@ -6,6 +6,8 @@ const nextConfig = {
   images: { unoptimized: true, remotePatterns: remoteImagePatterns, minimumCacheTTL: 86400 },
   async redirects() {
     return [
+      // Prices live in the pricing block on the AI Ecosystem page.
+      { source: '/pricing', destination: '/ai-ecosystem#pricing', statusCode: 301 },
       // The Harmony referral page moved to a shorter link.
       { source: '/r/harmony', destination: '/discussion', statusCode: 301 },
       // The all-services hub page was removed; the homepage lists every service.

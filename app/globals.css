@@ -4577,3 +4577,83 @@ html:not(.js) .cap-area,html:not(.js) .cap-dot{opacity:1}
 /* Once someone starts answering, only the form remains in view */
 .inq-focus:has(.is-underway) .inq-focus__trust{display:none}
 .cons-free{margin-top:18px}
+/* Spam-trap field: off screen for people, still filled in by bots */
+.ref-hp{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ===== Public short form card (/inquiry) ===== */
+.start-card{position:relative;width:100%;max-width:600px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 30px 70px -40px rgba(13,27,62,.35)}
+.start-founder{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.start-founder img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.start-founder span{display:grid;line-height:1.35}
+.start-founder b{color:var(--ink);font-size:15px}
+.start-card h1{margin:0 0 8px;color:var(--ink);font-family:var(--font-display);font-size:clamp(28px,3.4vw,38px);font-weight:700;line-height:1.12;letter-spacing:-.02em}
+.start-card h1 em{color:var(--accent-deep);font-style:italic}
+.ref-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ref-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ref-actions .ref-submit{width:auto;padding-inline:28px}
+.ref-actions .ref-note{text-align:left}
+@media (max-width:560px){
+  .ref-row{grid-template-columns:1fr}
+  .ref-actions .ref-submit{width:100%}
+}
+/* ===== AI Ecosystem landing top + pricing (acquisition plan) ===== */
+.aie-land{padding:clamp(120px,11vw,150px) 0 clamp(48px,6vw,80px);background:var(--cream)}
+.aie-land__grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr);gap:clamp(28px,4vw,56px);align-items:start}
+.aie-land__pill{display:inline-block;margin:0;padding:6px 14px;border:1.5px solid var(--accent);border-radius:999px;color:var(--accent-deep);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.aie-land h1{margin:20px 0 0;color:var(--ink);font-family:var(--font-display);font-size:clamp(38px,4.6vw,62px);font-weight:700;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.aie-land h1 em{color:var(--accent-deep);font-style:italic}
+.aie-land__lead{max-width:36em;margin:18px 0 0;color:var(--muted);font-size:18px;line-height:1.6}
+.aie-land__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.aie-land__stats li{display:grid;gap:6px;padding:16px 18px;border-radius:14px;background:#10295A;color:#C3CEE3;font-size:13px;line-height:1.4}
+.aie-land__stats b{color:#fff;font-family:var(--font-display);font-size:clamp(18px,1.55vw,22px);white-space:nowrap;font-weight:700;line-height:1.15}
+.aie-land__offer{margin:16px 0 0;padding:16px 20px;border:1.5px solid var(--accent);border-radius:14px;background:rgba(63,214,198,.1);color:var(--ink);font-size:15.5px;line-height:1.6}
+.aie-land__offer b{font-size:17px}
+.aie-land__cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
+.aie-land__cta span{color:var(--muted);font-size:14px}
+.aie-land__day14{padding:24px 26px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 24px 60px -40px rgba(13,27,62,.4)}
+.aie-land__day14-h{margin:0 0 6px;color:var(--accent-deep);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.aie-land__day14 ul{margin:0;padding:0;list-style:none}
+.aie-land__day14 li{position:relative;display:grid;gap:3px;padding:14px 0 14px 30px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted);line-height:1.45}
+.aie-land__day14 li:last-child{border-bottom:0;padding-bottom:0}
+.aie-land__day14 li::before{content:"";position:absolute;left:2px;top:18px;width:14px;height:8px;border-left:2.5px solid var(--accent-deep);border-bottom:2.5px solid var(--accent-deep);transform:rotate(-45deg)}
+.aie-land__day14 b{color:var(--ink);font-size:15px;font-weight:600}
+.aie-pricing .aie-head{max-width:none;margin-left:0;margin-right:0;text-align:left}
+.aie-price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.aie-price{display:flex;flex-direction:column;padding:26px 26px 28px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.aie-price.is-featured{border:2px solid var(--accent-deep);background:#F2FAF8}
+.aie-price__label{margin:0;color:var(--accent-deep);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.aie-price__amount{margin:10px 0 0;color:var(--ink);font-family:var(--font-display);font-size:clamp(30px,2.8vw,40px);font-weight:700;line-height:1.1}
+.aie-price__amount span{color:var(--muted);font-family:var(--font-body,inherit);font-size:15px;font-weight:500}
+.aie-price__note{margin:6px 0 0;color:var(--muted);font-size:14px}
+.aie-price ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.aie-price li{position:relative;padding-left:26px;color:var(--ink);font-size:15px;line-height:1.45}
+.aie-price li::before{content:"";position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:2px solid var(--accent-deep);border-bottom:2px solid var(--accent-deep);transform:rotate(-45deg)}
+.aie-price-cta{display:flex;justify-content:center;margin-top:32px}
+@media (max-width:960px){
+  .aie-land__grid{grid-template-columns:1fr}
+  .aie-price-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .aie-land__stats{grid-template-columns:1fr}
+  .aie-land__cta .btn{width:100%;justify-content:center}
+}
+.home-training-course{display:block;margin-top:2px;color:var(--muted);font-size:11.5px;font-weight:500;line-height:1.3}
+.start-card:has(.ref-done)>h1,.start-card:has(.ref-done)>.ref-sub,.start-card:has(.ref-done)>.start-founder{display:none}
+.inq-focus:has(.ref-done) .inq-focus__trust{display:none}
+.inq-focus__form.start-card{max-width:640px}
+/* AI Ecosystem hero in the site's dark theme */
+.aie-land{position:relative;overflow:hidden;background-color:#101c31;background-image:radial-gradient(800px 500px at 10% 0%,rgba(15,174,155,.20),transparent 60%),radial-gradient(700px 480px at 100% 100%,rgba(31,127,192,.18),transparent 60%),linear-gradient(120deg,#101c31 0%,#193752 56%,#104447 100%)}
+.aie-land .aie-land__pill{border-color:rgba(63,214,198,.6);color:#3FD6C6}
+.aie-land h1{color:#fff}
+.aie-land h1 em{color:#3FD6C6}
+.aie-land .aie-land__lead{color:#C3CEE3}
+.aie-land .aie-land__stats li{border:1px solid rgba(195,206,227,.16);background:rgba(255,255,255,.06)}
+.aie-land .aie-land__offer{border-color:rgba(63,214,198,.55);background:rgba(63,214,198,.10);color:#E6EDF8}
+.aie-land .aie-land__offer b{color:#fff}
+.aie-land .aie-land__cta span{color:#9FB0CC}
+.aie-land .aie-land__day14{border-color:rgba(195,206,227,.16);background:rgba(255,255,255,.06);box-shadow:none}
+.aie-land .aie-land__day14-h{color:#3FD6C6}
+.aie-land .aie-land__day14 li{border-bottom-color:rgba(195,206,227,.14);color:#9FB0CC}
+.aie-land .aie-land__day14 li::before{border-color:#3FD6C6}
+.aie-land .aie-land__day14 b{color:#fff}
+.aie-land .aie-rot-logo svg[stroke="#0d0d0d"]{stroke:#fff}

@@ -1,10 +1,11 @@
-import AuditForm from '../../components/AuditForm';
+import ReferralForm from '../../components/ReferralForm';
+import { PUBLIC_FORM } from '../../lib/referrals';
 import { peopleTrained } from '../../lib/training';
 
 export const metadata = {
   alternates: { canonical: '/inquiry' },
-  title: 'Free AI Adoption Assessment | CodeSquad',
-  description: 'Answer 10 quick questions to see which stage of AI adoption your business is at, with a score, your biggest opportunities and next steps. Then book a free call with Shahzaib Hamid.'
+  title: 'Book a Free Discussion | CodeSquad',
+  description: 'Tell Shahzaib Hamid what you want to fix, then pick a time for a free, no-pressure 20-minute conversation about getting your team using AI properly.'
 };
 
 // Real client reviews (from lib/data/client-stories.json), shortened where noted.
@@ -18,19 +19,20 @@ export default function InquiryPage() {
     <main id="top">
       <section className="sec dark inq-sec inq-focus-sec" id="contact">
         <div className="wrap inq-focus">
-          <header className="inq-focus__head">
-            <h1>Get Your Free AI Adoption Assessment</h1>
-            <p>10 quick questions. See your score, your biggest opportunities and three next steps.</p>
-          </header>
-
-          <div className="inq-focus__form">
-            <AuditForm />
-          </div>
+          <section className="inq-focus__form start-card ref-form-panel" aria-labelledby="inq-h">
+            <div className="start-founder">
+              <img src="/founder.jpeg" alt="" width="44" height="44" />
+              <span><b>Shahzaib Hamid</b>Founder, CodeSquad</span>
+            </div>
+            <h1 id="inq-h">Tell me what you want to fix, then <em>pick a time.</em></h1>
+            <p className="ref-sub">A free, no-pressure conversation. About 20 minutes.</p>
+            <ReferralForm refSlug={PUBLIC_FORM} />
+          </section>
 
           <div className="inq-focus__trust">
             <p className="inq-focus__founder">
               <img src="/founder.jpeg" alt="" width="64" height="64" />
-              <span>Go through your results with <b>Shahzaib Hamid</b>, PhD in Applied AI, who has trained {peopleTrained} people</span>
+              <span>You’ll talk with <b>Shahzaib Hamid</b>, PhD in Applied AI, who has trained {peopleTrained} people</span>
             </p>
             <ul className="inq-focus__reviews" aria-label="What our clients say">
               {reviews.map((r) => (

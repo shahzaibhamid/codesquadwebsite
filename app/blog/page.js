@@ -53,7 +53,7 @@ export default async function Page() {
           <h2 className="display">Get a free workflow assessment.</h2>
           <p style={{ marginBottom: '28px' }}>We&apos;ll map one workflow you can automate and show you exactly what it takes.</p>
           <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="/inquiry" className="btn btn-blue">Get a Free Assessment</a>
+            <a href="/inquiry" className="btn btn-blue">Book a free discussion</a>
             <a href="/industry" className="btn btn-outline-light">Explore Industries</a>
           </div>
         </div>

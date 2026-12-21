@@ -78,14 +78,13 @@ export default function Footer() {
               <img className="cs-logo" src="/logo.png" alt="CodeSquad — AI Solutions" width="190" height="44" />
             </a>
             <p>AI automation and software development agency. We build automation engines, AI agents, and custom systems that scale your business inside your existing stack.</p>
-            <a className="cs-btn cs-btn--primary" href="/inquiry">Get a Free Assessment</a>
+            <a className="cs-btn cs-btn--primary" href="/inquiry">Book a free discussion</a>
           </div>
           <div>
             <h2>Pages</h2>
             <ul>
               <li><a href="/">Home</a></li>
               <li><a href="/ai-ecosystem">AI Ecosystem</a></li>
-              <li><a href="/industry">Industries</a></li>
               <li><a href="/case-studies">Case Studies</a></li>
               <li><a href="/blog">Blog</a></li>
               <li><a href="/privacy-policy">Privacy Policy</a></li>
@@ -94,7 +93,6 @@ export default function Footer() {
           <div>
             <h2>Solutions</h2>
             <ul>
-              <li><a href="/consultations">Executive Consultations</a></li>
               <li><a href="/services/ai-automation">AI &amp; Automation</a></li>
               <li><a href="/services/websites-software">Websites &amp; Software</a></li>
               <li><a href="/services/crm-integration">CRM &amp; Dashboards</a></li>
@@ -125,7 +123,7 @@ export default function Footer() {
           <nav className="founder-socials" aria-label="CodeSquad and Shahzaib Hamid on social media">
             <ul>
               <li><a href="https://www.youtube.com/@shahzaibhamidphd">YouTube</a></li>
-              <li><a href="https://www.instagram.com/drshah.growth/">Instagram</a></li>
+              <li><a href="https://www.instagram.com/shahzaib_hamid01/">Instagram</a></li>
               <li><a href="https://www.linkedin.com/in/shahzaibhamidphd/">LinkedIn</a></li>
               <li><a href="https://www.facebook.com/codesquadai/">Facebook</a></li>
               <li><a href="https://x.com/ShahzaibHamid6">X</a></li>

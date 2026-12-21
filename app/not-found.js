@@ -30,7 +30,7 @@ export default function NotFound() {
           </p>
           <div className="hero-cta reveal" style={{ justifyContent: 'center', marginBottom: 44 }}>
             <a href="/" className="btn btn-dark">Back to Home <Arrow /></a>
-            <a href="/inquiry" className="btn btn-ghost">Send an Inquiry</a>
+            <a href="/inquiry" className="btn btn-ghost">Book a free discussion</a>
           </div>
           <nav className="reveal" aria-label="Popular pages" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px 22px' }}>
             {links.map((l) => (

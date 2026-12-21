@@ -16,8 +16,7 @@ export default function TrainingConsulting() {
         <h1 className="display">Claude training and consulting for your team</h1>
         <p>Bring a real task to a hands-on Claude workshop, train your developers on Claude Code, or work with us to plan and pilot a Claude integration.</p>
         <div className="training-actions">
-          <a className="btn btn-blue" href="/inquiry">Get a Free Assessment</a>
-          <a href="#community">Learning on your own?</a>
+          <a className="btn btn-blue" href="/inquiry">Book a free discussion</a>
         </div>
         <TrainingCertifications />
       </div>
@@ -36,16 +35,7 @@ export default function TrainingConsulting() {
           <h2 className="display"><a href="/founder">Shahzaib Hamid</a></h2>
           <p><strong>{teachingProof}</strong></p>
           <p>Shahzaib leads engineering at CodeSquad and helps developers at DigiSkills build software with Claude. In CodeSquad’s Claude workshops, he applies that experience to your team’s work, from choosing a first use case to reviewing the results together.</p>
-          <p><a className="training-consult-link" href="/consultations#book">Book a one-on-one consultation with Shahzaib →</a></p>
         </div>
-      </div>
-    </section>
-    <section id="community" className="sec dark training-community" aria-labelledby="community-heading">
-      <div className="wrap">
-        <p className="eyebrow">VibeCode Academy</p>
-        <h2 id="community-heading" className="display">Free community for AI learners</h2>
-        <p>Learning to build with AI? Join CodeSquad’s learner community on Skool.</p>
-        <a className="btn btn-blue" href="https://www.skool.com/vibecode-academy-9571">Join VibeCode Academy on Skool</a>
       </div>
     </section>
   </main>;

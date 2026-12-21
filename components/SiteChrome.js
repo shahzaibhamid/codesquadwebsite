@@ -8,7 +8,7 @@ import Scripts from './Scripts';
 export default function SiteChrome({ children }) {
   const path = usePathname() || '';
   if (path.startsWith('/dashboard')) return <>{children}</>;
-  // The referral landing page is focused: no site header, footer or mobile bar.
+  // The referral page is focused: no site header, footer or mobile bar.
   if (path === '/discussion') return <>{children}<Scripts /></>;
   return (
     <>

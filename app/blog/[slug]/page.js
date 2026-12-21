@@ -1,4 +1,5 @@
 import { articleBody } from '../../../lib/reader-content';
+import { retargetCta } from '../../../lib/cta';
 import JsonLd from '../../../components/JsonLd';
 import { blogPosting } from '../../../lib/structured-data';
 import { notFound } from 'next/navigation';
@@ -39,7 +40,7 @@ export default async function Page({ params }) {
   if (!html) notFound();
   // Older articles store their full layout (<article class="cs-single">…). Posts written
   // in the dashboard store only the text, so wrap them in the same article layout.
-  const rendered = articleBody(html, post);
+  const rendered = retargetCta(articleBody(html, post));
   const isFullArticle = /class="cs-single"/.test(html);
   return (
     <main id="top" className="cs-body cs-reader">

@@ -1,6 +1,5 @@
 import HomeTraining from '../components/HomeTraining';
 import HomeEcosystem from '../components/HomeEcosystem';
-import HomeConsult from '../components/HomeConsult';
 import { peopleTrained, teachingProof } from '../lib/training';
 import { siteUrl } from '../lib/site-url';
 import JsonLd from '../components/JsonLd';
@@ -55,13 +54,12 @@ export default async function Home() {
       <section className="co-hero co-hero--home">
         <div dangerouslySetInnerHTML={{ __html: getContent('home') }} />
         <section className="co-trust home-trust" aria-label="CodeSquad clients and credentials">
-          <ul className="wrap"><li>Trusted by 20+ companies</li><li>{teachingProof}</li></ul>
+          <ul className="wrap"><li>Trusted by 20+ companies</li><li>{teachingProof}</li><li>20+ hrs → under 2 a week of follow-up work for one client’s team</li></ul>
           <div dangerouslySetInnerHTML={{ __html: getContent('home-clients') }} />
         </section>
       </section>
       <HomeTraining />
       <HomeEcosystem />
-      <HomeConsult />
       <div dangerouslySetInnerHTML={{ __html: renderClientStories(cases) }} />
       <section className="sec" id="process" aria-labelledby="process-heading">
         <div className="wrap">
@@ -105,9 +103,9 @@ export default async function Home() {
       </section>
       <section className="sec home-assessment" id="contact" aria-labelledby="home-assessment-title">
         <div className="wrap">
-          <h2 id="home-assessment-title">Get a free assessment</h2>
-          <p>Tell us what you want to build or improve. We will review your answers and get in touch to discuss next steps.</p>
-          <a className="btn btn-blue" href="/inquiry">Start your assessment</a>
+          <h2 id="home-assessment-title">Book a free discussion</h2>
+          <p>Tell Shahzaib what you want to fix, then pick a time. A free, no-pressure conversation, about 20 minutes.</p>
+          <a className="btn btn-blue" href="/inquiry">Book a free discussion</a>
         </div>
       </section>
     </main>

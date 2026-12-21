@@ -22,7 +22,7 @@ export default function HomeEcosystem() {
           <p className="aie-platforms"><span>Works with</span>{platforms.map((p) => <strong key={p}>{p}</strong>)}</p>
           <div className="aie-hero-actions">
             <a className="btn btn-blue" href={ecosystemPath}>Explore the AI Ecosystem</a>
-            <a className="aie-textlink" href="/inquiry">Get your free AI adoption score</a>
+            <a className="aie-textlink" href="/inquiry">Book a free discussion</a>
           </div>
         </div>
         <WorkspacePreview />

@@ -1,12 +1,13 @@
-import ToolRotator from '../../components/ai-ecosystem/ToolRotator';
 import JsonLd from '../../components/JsonLd';
+import TrackView from '../../components/TrackView';
+import ToolRotator from '../../components/ai-ecosystem/ToolRotator';
 import stories from '../../lib/data/client-stories.json';
 import cases from '../../lib/data/case-studies.json';
 import { organization } from '../../lib/structured-data';
 import { siteUrl } from '../../lib/site-url';
 import {
-  ecosystemPath, ecosystemTitle, ecosystemDescription, heroPoints, phases, included,
-  fit, proof, engagements, faqs, proofStat,
+  ecosystemPath, ecosystemTitle, ecosystemDescription, phases, included,
+  fit, proof, engagements, faqs, proofStat, landingStats, dayFourteen, pricing, startPath,
 } from '../../lib/aiEcosystem';
 
 export const metadata = {
@@ -29,7 +30,14 @@ const structuredData = {
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'AI Ecosystem engagements',
-        itemListElement: engagements.map((e) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: e.name, description: e.text } })),
+        itemListElement: engagements.map((e) => {
+          const tier = pricing.find((t) => t.tier === e.name);
+          return {
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: e.name, description: e.text },
+            ...(tier?.amount ? { price: tier.amount, priceCurrency: 'USD' } : {}),
+          };
+        }),
       },
     },
     {
@@ -40,7 +48,6 @@ const structuredData = {
   ],
 };
 
-const tools = ['Claude', 'ChatGPT', 'Gemini', 'Muse AI'];
 const proofCards = proof.map((slug) => {
   const story = stories.find((s) => s.slug === slug) || {};
   const study = cases.find((c) => c.slug === slug) || {};
@@ -49,26 +56,84 @@ const proofCards = proof.map((slug) => {
 
 const totalItems = included.reduce((n, g) => n + g.items.length, 0);
 
+// ChatGPT first: it is the tool most teams already have, and it renders first on load.
+const heroTools = ['ChatGPT', 'Claude', 'Gemini', 'Muse AI'];
+
 export default function AiEcosystem() {
   let itemNo = 0;
   return (
     <main id="top" className="aie aie-page aie-classic">
       <JsonLd data={structuredData} />
+      <TrackView event="ecosystem_viewed" />
 
-      {/* Hero: statement first, details in one row underneath */}
-      <section className="aie-hero aie-hero--page">
-        <div className="wrap">
-          <p className="aie-pill">AI Ecosystem · Done-for-you AI setup</p>
-          <h1>Your <span className="aie-nowrap"><ToolRotator words={tools} />,</span> set up for <em>your business.</em> Your team runs the work.</h1>
-          <div className="aie-hero-row">
-            <p className="aie-hero-lead">We turn the AI accounts your team already pays for into one shared workspace that knows your company, with your recurring work packaged as workflows anyone can run.</p>
-            <ul className="aie-hero-points">
-              {heroPoints.map((p) => <li key={p}>{p}</li>)}
+      {/* Landing top: pain headline, proof, price and what they have on day 14 */}
+      <section className="aie-land">
+        <div className="wrap aie-land__grid">
+          <div className="aie-land__main">
+            <p className="aie-land__pill">For teams of 10 to 50</p>
+            <h1>Your team has <span className="aie-nowrap"><ToolRotator words={heroTools} />.</span><br /> Nobody uses it <em>properly.</em></h1>
+            <p className="aie-land__lead">We set up Claude, ChatGPT or Gemini around your business, build the workflows, and train your team to run them. Live in 14 days.</p>
+            <ul className="aie-land__stats">
+              {landingStats.map((st) => (
+                <li key={st.label}><b>{st.value}</b><span>{st.label}</span></li>
+              ))}
             </ul>
-            <div className="aie-hero-cta">
-              <a className="btn btn-blue" href="/inquiry">Get a Free Assessment</a>
-              <a className="aie-consult-link" href="/consultations#book">Or book a 60-minute consultation <span aria-hidden="true">&rarr;</span></a>
+            <p className="aie-land__offer"><b>$1,000 setup</b> founding price for our first five clients.<br />Not in use by day 14? We keep working at no extra cost.</p>
+            <div className="aie-land__cta">
+              <a className="btn btn-blue" href={startPath}>Book a free discussion <span aria-hidden="true">&rarr;</span></a>
+              <span>20 minutes. No pressure.</span>
             </div>
+          </div>
+          <aside className="aie-land__day14" aria-labelledby="aie-day14-h">
+            <p id="aie-day14-h" className="aie-land__day14-h">What you have on day 14</p>
+            <ul>
+              {dayFourteen.map((d) => (
+                <li key={d.title}><b>{d.title}</b><span>{d.text}</span></li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section className="aie-sec aie-fit" aria-labelledby="aie-fit-h">
+        <div className="wrap">
+          <div className="aie-head">
+            <p className="aie-kicker">Is it right for you?</p>
+            <h2 id="aie-fit-h">Who we build this for</h2>
+          </div>
+          <div className="aie-fit-grid">
+            <div className="aie-fit-col is-yes">
+              <h3>A good match if</h3>
+              <ul>{fit.yes.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+            <div className="aie-fit-col is-no">
+              <h3>Probably not the right time if</h3>
+              <ul>{fit.no.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="aie-sec aie-pricing" id="pricing" aria-labelledby="aie-pricing-h">
+        <div className="wrap">
+          <div className="aie-head">
+            <h2 id="aie-pricing-h">Simple pricing</h2>
+            <p>One setup, then monthly care. No long contract.</p>
+          </div>
+          <div className="aie-price-grid">
+            {pricing.map((t) => (
+              <article key={t.tier} className={`aie-price${t.featured ? ' is-featured' : ''}`} aria-label={t.tier}>
+                <p className="aie-price__label">{t.label}</p>
+                <p className="aie-price__amount">{t.price}{t.per ? <span> {t.per}</span> : null}</p>
+                <p className="aie-price__note">{t.note}</p>
+                <ul>
+                  {t.items.map((it) => <li key={it}>{it}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <div className="aie-price-cta">
+            <a className="btn btn-blue" href={startPath}>Book a free discussion <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </section>
@@ -122,48 +187,6 @@ export default function AiEcosystem() {
         </div>
       </section>
 
-      <section className="aie-sec aie-fit" aria-labelledby="aie-fit-h">
-        <div className="wrap">
-          <div className="aie-head">
-            <p className="aie-kicker">Is it right for you?</p>
-            <h2 id="aie-fit-h">Who we build this for</h2>
-          </div>
-          <div className="aie-fit-grid">
-            <div className="aie-fit-col is-yes">
-              <h3>A good match if</h3>
-              <ul>{fit.yes.map((t) => <li key={t}>{t}</li>)}</ul>
-            </div>
-            <div className="aie-fit-col is-no">
-              <h3>Probably not the right time if</h3>
-              <ul>{fit.no.map((t) => <li key={t}>{t}</li>)}</ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="aie-sec aie-engage-sec" aria-labelledby="aie-engage-h">
-        <div className="wrap">
-          <div className="aie-head">
-            <p className="aie-kicker">Ways to work with us</p>
-            <h2 id="aie-engage-h">Train your team, build the system, keep it running.</h2>
-            <p>Everything is built in your own accounts and documented for your team, so nothing is locked to us. We quote after a free assessment, once we know how much work you want to change.</p>
-          </div>
-          <div className="aie-engage-grid">
-            {engagements.map((e) => (
-              <article key={e.name} className={`aie-engage${e.featured ? ' is-featured' : ''}`}>
-                <p className="aie-engage-fit">{e.fit}</p>
-                <h3>{e.name}</h3>
-                <p>{e.text}</p>
-              </article>
-            ))}
-          </div>
-          <div className="aie-engage-cta">
-            <a className="btn btn-blue" href="/inquiry">Get a Free Assessment</a>
-            <p className="aie-engage-consult">Not ready for a full project? <a className="aie-consult-link" href="/consultations#book">Book a 60-minute consultation with Shahzaib <span aria-hidden="true">&rarr;</span></a></p>
-          </div>
-        </div>
-      </section>
-
       <section className="aie-sec aie-proof-sec" aria-labelledby="aie-proof-h">
         <div className="wrap">
           <div className="aie-head">
@@ -190,8 +213,8 @@ export default function AiEcosystem() {
           <div className="aie-head aie-head--left">
             <p className="aie-kicker">Questions</p>
             <h2 id="aie-faq-h">Before you book</h2>
-            <p>Not sure yet? Our free assessment shows where your team stands with AI before you commit to anything.</p>
-            <a className="btn btn-blue" href="/inquiry">Get a Free Assessment</a>
+            <p>Not sure yet? A free 20-minute discussion shows where AI fits your team before you commit to anything.</p>
+            <a className="btn btn-blue" href={startPath}>Book a free discussion</a>
           </div>
           <div className="aie-faq-list">
             {faqs.map(({ q, a }) => (
