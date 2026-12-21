@@ -52,7 +52,7 @@ const logos = {
 // Cycles through the AI platforms we build on, each with its logo, in the
 // homepage hero's gradient script style ("on autopilot."). The underline
 // redraws on every change. Screen readers get the full list once.
-export default function ToolRotator({ words }) {
+export default function ToolRotator({ words, suffix = '' }) {
   const [i, setI] = useState(0);
 
   useEffect(() => {
@@ -61,26 +61,30 @@ export default function ToolRotator({ words }) {
     return () => clearInterval(t);
   }, [words.length]);
 
-  const word = words[i];
-
+  // Every name sits in the same grid cell; only the current one is visible.
+  // The cell is as wide as the longest name, so the headline never reflows.
   return (
     <span className="aie-rot">
       <span className="sr-only">{words.join(', ')}</span>
-      <span key={i} className="aie-rot-item" aria-hidden="true">
-        <span className="aie-rot-word">
-          {word}
-          <svg className="aie-uline" viewBox="0 0 300 18" preserveAspectRatio="none" focusable="false">
-            <defs>
-              <linearGradient id="aieUl" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#3b82f6" />
-                <stop offset="1" stopColor="#25c6b6" />
-              </linearGradient>
-            </defs>
-            <path pathLength="1" d="M3 11 C 28 2, 48 2, 72 9 S 118 17, 144 9 S 196 2, 222 9 S 270 16, 297 7" fill="none" stroke="url(#aieUl)" strokeWidth="4" strokeLinecap="round" />
-          </svg>
+      {words.map((word, n) => (
+        <span key={n === i ? `on-${i}` : `off-${n}`} className={`aie-rot-item${n === i ? ' is-on' : ''}`} aria-hidden="true">
+          <span className="aie-rot-word">
+            {word}
+            {n === i && (
+              <svg className="aie-uline" viewBox="0 0 300 18" preserveAspectRatio="none" focusable="false">
+                <defs>
+                  <linearGradient id="aieUl" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stopColor="#3b82f6" />
+                    <stop offset="1" stopColor="#25c6b6" />
+                  </linearGradient>
+                </defs>
+                <path pathLength="1" d="M3 11 C 28 2, 48 2, 72 9 S 118 17, 144 9 S 196 2, 222 9 S 270 16, 297 7" fill="none" stroke="url(#aieUl)" strokeWidth="4" strokeLinecap="round" />
+              </svg>
+            )}
+          </span>
+          {logos[word] && <span className="aie-rot-logo">{logos[word]}</span>}{suffix}
         </span>
-        {logos[word] && <span className="aie-rot-logo">{logos[word]}</span>}
-      </span>
+      ))}
     </span>
   );
 }

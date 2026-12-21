@@ -12,7 +12,7 @@ export default function SiteChrome({ children }) {
   if (path === '/discussion') return <>{children}<Scripts /></>;
   return (
     <>
-      <Header />
+      <Header focused={path === '/ai-ecosystem'} />
       {children}
       <Footer />
       <MobileCta />

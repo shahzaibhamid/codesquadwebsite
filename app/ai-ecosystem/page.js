@@ -71,7 +71,7 @@ export default function AiEcosystem() {
         <div className="wrap aie-land__grid">
           <div className="aie-land__main">
             <p className="aie-land__pill">For teams of 10 to 50</p>
-            <h1>Your team has <span className="aie-nowrap"><ToolRotator words={heroTools} />.</span><br /> Nobody uses it <em>properly.</em></h1>
+            <h1>Your team has <ToolRotator words={heroTools} suffix="." /><br /> Nobody uses it <em>properly.</em></h1>
             <p className="aie-land__lead">We set up Claude, ChatGPT or Gemini around your business, build the workflows, and train your team to run them. Live in 14 days.</p>
             <ul className="aie-land__stats">
               {landingStats.map((st) => (

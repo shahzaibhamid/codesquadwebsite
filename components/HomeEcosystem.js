@@ -9,7 +9,7 @@ export default function HomeEcosystem() {
       <div className="wrap home-aie-grid">
         <div className="home-aie-copy">
           <p className="aie-kicker">AI Ecosystem</p>
-          <h2 id="home-aie-heading">Your <span className="aie-nowrap"><ToolRotator words={platforms} />,</span> set up for <em>your business.</em></h2>
+          <h2 id="home-aie-heading">Your <ToolRotator words={platforms} suffix="," /><br /> set up for <em>your business.</em></h2>
           <p className="home-aie-lead">We turn the AI accounts your team already has into one shared workspace that knows your context, package your recurring work as workflows anyone can run, and stay until using it is routine.</p>
           <ol className="home-aie-phases">
             {phases.map((p, i) => (
