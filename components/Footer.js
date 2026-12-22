@@ -66,20 +66,51 @@ const countries = [
   { code: 'PK', name: 'Pakistan' },
 ];
 
+// Social and AI-assistant marks, drawn inline in one colour (currentColor).
+const social = [
+  { name: 'YouTube', href: 'https://www.youtube.com/@shahzaibhamidphd', icon: <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" /><path d="M10 9l5 3-5 3z" fill="#fff" /></svg> },
+  { name: 'Instagram', href: 'https://www.instagram.com/shahzaib_hamid01/', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg> },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/shahzaibhamidphd/', icon: <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="currentColor" /><path d="M7 10v7M7 7v.01M11 17v-7M11 13.5c0-2 1.3-3.5 3-3.5s3 1 3 3.5V17" stroke="#fff" strokeWidth="2" strokeLinecap="round" fill="none" /></svg> },
+  { name: 'Facebook', href: 'https://www.facebook.com/codesquadai/', icon: <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" /><path d="M13 22v-7h2.4l.4-2.8H13v-1.8c0-.8.3-1.4 1.4-1.4H16V6.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H7.8V15h2.3v7z" fill="#fff" /></svg> },
+  { name: 'X', href: 'https://x.com/ShahzaibHamid6', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" /></svg> },
+];
+
+// "Ask AI about CodeSquad": opens each assistant with the same question already filled in.
+// Gemini has no link that pre-fills a prompt, so it opens Google AI Mode (powered by Gemini).
+const aiQuestion = encodeURIComponent('Explain CodeSquad (codesquad.ai) for business owners: what it is, how the 14-day AI setup and team training works, what it costs, how to get started, and how it compares to others.');
+const claudeRays = Array.from({ length: 8 }, (_, k) => {
+  const a = (k * 45 * Math.PI) / 180;
+  return `M${(12 + 3 * Math.sin(a)).toFixed(1)} ${(12 - 3 * Math.cos(a)).toFixed(1)}L${(12 + 9 * Math.sin(a)).toFixed(1)} ${(12 - 9 * Math.cos(a)).toFixed(1)}`;
+}).join('');
+const askAi = [
+  { name: 'ChatGPT', href: `https://chat.openai.com/?q=${aiQuestion}`, icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">{[0, 60, 120, 180, 240, 300].map((d) => <rect key={d} x="9.2" y="3" width="5.6" height="10.6" rx="2.8" transform={`rotate(${d} 12 12)`} />)}</svg> },
+  { name: 'Claude', href: `https://claude.ai/new?q=${aiQuestion}`, icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d={claudeRays} /></svg> },
+  { name: 'Gemini', label: 'Ask Gemini (Google AI Mode) about CodeSquad', href: `https://www.google.com/search?udm=50&q=${aiQuestion}`, icon: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C12.6 7.4 16.6 11.4 22 12C16.6 12.6 12.6 16.6 12 22C11.4 16.6 7.4 12.6 2 12C7.4 11.4 11.4 7.4 12 2Z" /></svg> },
+  { name: 'Perplexity', href: `https://www.perplexity.ai/search/new?q=${aiQuestion}`, icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 2v20M5 6l7 5 7-5M5 6v8l7-3 7 3V6M5 14l7 5 7-5" /></svg> },
+  { name: 'Grok', href: `https://grok.com/?q=${aiQuestion}`, icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5" /><path d="M5 19L19 5" /></svg> },
+];
+
+const ArrowIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
+
 export default function Footer() {
   return (
-    <footer className="cs-footer">
-      <div className="cs-container">
-       <div className="cs-footer__card">
-        <div className="cs-footer__aurora" aria-hidden="true"><i className="f1" /><i className="f2" /></div>
-        <div className="cs-footer__grid">
-          <div className="cs-footer__about">
-            <a className="cs-brand" href="/">
-              <img className="cs-logo" src="/logo.png" alt="CodeSquad — AI Solutions" width="190" height="44" />
-            </a>
-            <p>AI automation and software development agency. We build automation engines, AI agents, and custom systems that scale your business inside your existing stack.</p>
-            <a className="cs-btn cs-btn--primary" href="/inquiry">Book a free discussion</a>
+    <footer className="sfoot">
+      <div className="sfoot__wrap">
+        <div className="sfoot__top">
+          <a className="sfoot__brand" href="/" aria-label="CodeSquad home">
+            <img src="/logo.png" alt="CodeSquad — AI Solutions" width="190" height="44" />
+          </a>
+          <div className="sfoot__top-right">
+            <ul className="sfoot__social" aria-label="CodeSquad and Shahzaib Hamid on social media">
+              {social.map((s) => (
+                <li key={s.name}><a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name}>{s.icon}</a></li>
+              ))}
+            </ul>
+            <a className="sfoot__cta" href="/inquiry">Book a free discussion <ArrowIcon /></a>
           </div>
+        </div>
+
+        <div className="sfoot__cols">
           <div>
             <h2>Pages</h2>
             <ul>
@@ -102,7 +133,7 @@ export default function Footer() {
           </div>
           <div>
             <h2>Contact</h2>
-            <ul>
+            <ul className="sfoot__contact">
               <li><a href="tel:+13073964945"><PhoneIcon />+1 (307) 396-4945</a></li>
               <li><a href="mailto:info@codesquad.ai"><MailIcon />info@codesquad.ai</a></li>
               <li><a href="https://www.google.com/maps/search/?api=1&query=Lahore%2C+Pakistan" target="_blank" rel="noopener noreferrer"><PinIcon />Lahore, Pakistan</a></li>
@@ -110,28 +141,28 @@ export default function Footer() {
           </div>
           <div>
             <h2>Where we work</h2>
-            <ul className="cs-footer__countries">
+            <ul className="sfoot__countries">
               {countries.map((c) => (
-                <li key={c.code}><span className="cs-country__flag" aria-hidden="true">{flags[c.code]}</span>{c.name}</li>
+                <li key={c.code}><span className="sfoot__flag" aria-hidden="true">{flags[c.code]}</span>{c.name}</li>
               ))}
             </ul>
           </div>
         </div>
-        <div className="cs-footer__bottom">
-          <span>© 2026 CodeSquad. All rights reserved. · <a className="cs-footer__legal" href="/privacy-policy">Privacy Policy</a></span>
-          <span>Built for scale — AI automation &amp; custom software.</span>
-          <nav className="founder-socials" aria-label="CodeSquad and Shahzaib Hamid on social media">
-            <ul>
-              <li><a href="https://www.youtube.com/@shahzaibhamidphd">YouTube</a></li>
-              <li><a href="https://www.instagram.com/shahzaib_hamid01/">Instagram</a></li>
-              <li><a href="https://www.linkedin.com/in/shahzaibhamidphd/">LinkedIn</a></li>
-              <li><a href="https://www.facebook.com/codesquadai/">Facebook</a></li>
-              <li><a href="https://x.com/ShahzaibHamid6">X</a></li>
-            </ul>
-          </nav>
-          <a className="cs-footer__top" href="#header" aria-label="Back to top">Back to top <span aria-hidden="true">↑</span></a>
+
+        <div className="sfoot__bottom">
+          <p>© 2026 CodeSquad. All rights reserved. <span aria-hidden="true">·</span> <a href="/privacy-policy">Privacy Policy</a></p>
+          <div className="sfoot__bottom-right">
+            <div className="sfoot__ask">
+              <span>Ask AI about CodeSquad</span>
+              <ul>
+                {askAi.map((a) => (
+                  <li key={a.name}><a href={a.href} target="_blank" rel="noopener noreferrer" aria-label={a.label || `Ask ${a.name} about CodeSquad`} title={a.label || `Ask ${a.name} about CodeSquad`}>{a.icon}</a></li>
+                ))}
+              </ul>
+            </div>
+            <a className="sfoot__totop" href="#header">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
         </div>
-       </div>
       </div>
     </footer>
   );

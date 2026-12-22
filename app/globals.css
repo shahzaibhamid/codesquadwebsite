@@ -4671,3 +4671,41 @@ html:not(.js) .cap-area,html:not(.js) .cap-dot{opacity:1}
 #header.is-focused.header-on-dark:not(.scrolled) .nav-cta--solo a.btn-dark{background:#fff;color:var(--ink)}
 @media (max-width:640px){#header.is-focused .logo img{height:30px;width:auto}#header.is-focused .nav-cta--solo a.btn-dark{padding:9px 14px;font-size:13px}}
 @media (max-width:400px){#header.is-focused .nav{gap:10px}#header.is-focused .logo img{height:24px}#header.is-focused .nav-cta--solo a.btn-dark{padding:8px 12px;font-size:12px}}
+/* ===== Site footer (light, Dec 2026) ===== */
+footer.sfoot{position:relative;z-index:1;margin-top:0;padding:0;color:#4a5565;background-color:#f7f9fc;background-image:linear-gradient(rgba(30,58,95,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(30,58,95,.045) 1px,transparent 1px),radial-gradient(900px 420px at 0% 0%,rgba(37,99,235,.06),transparent 60%),radial-gradient(800px 420px at 100% 100%,rgba(37,198,182,.07),transparent 60%);background-size:56px 56px,56px 56px,auto,auto;border-top:1px solid #e3e9f2}
+.sfoot__wrap{max-width:1200px;margin:0 auto;padding:30px 32px 26px}
+.sfoot a{color:#4a5565;text-decoration:none;transition:color .2s}
+.sfoot a:hover{color:#1e3a5f}
+.sfoot ul{list-style:none;margin:0;padding:0}
+.sfoot__top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:30px;border-bottom:1px solid #e3e9f2}
+.sfoot__brand img{display:block;height:36px;width:auto}
+.sfoot__top-right{display:flex;align-items:center;gap:28px}
+.sfoot__social{display:flex;align-items:center;gap:18px}
+.sfoot__social a{display:flex;width:20px;height:20px;color:#5b6575}
+.sfoot__social a:hover{color:#1e3a5f}
+.sfoot__social svg{width:100%;height:100%}
+.sfoot a.sfoot__cta{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:999px;background:var(--grad);color:#fff;font-weight:600;font-size:15px;box-shadow:0 14px 30px -16px rgba(37,99,235,.7);transition:transform .2s,box-shadow .2s}
+.sfoot a.sfoot__cta:hover{color:#fff;transform:translateY(-2px)}
+.sfoot__cta svg{width:16px;height:16px}
+.sfoot__cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding:46px 0 46px;border-bottom:1px solid #e3e9f2}
+.sfoot h2{font-family:var(--font-body)!important;margin:0 0 20px;color:#0f1b2d;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.sfoot__cols ul{display:grid;gap:13px}
+.sfoot__cols a,.sfoot__countries li{font-size:15px;color:#4a5565}
+.sfoot__contact a{display:inline-flex;align-items:center;gap:10px}
+.sfoot__contact svg{width:17px;height:17px;flex:0 0 auto;color:#8a94a6}
+.sfoot__countries li{display:flex;align-items:center;gap:10px}
+.sfoot__flag{display:inline-flex;width:20px;height:13px;border-radius:2px;overflow:hidden;flex:0 0 auto;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.sfoot__flag svg{width:100%;height:100%}
+.sfoot__bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:24px;font-size:14px}
+.sfoot__bottom p{margin:0;color:#5b6575}
+.sfoot__bottom p a{text-decoration:underline;text-underline-offset:3px}
+.sfoot__bottom-right{display:flex;align-items:center;gap:28px}
+.sfoot__ask{display:flex;align-items:center;gap:16px;color:#4a5565}
+.sfoot__ask ul{display:flex;align-items:center;gap:14px}
+.sfoot__ask a{display:flex;width:18px;height:18px;color:#5b6575}
+.sfoot__ask a:hover{color:#1e3a5f;transform:translateY(-1px)}
+.sfoot__ask svg{width:100%;height:100%}
+.sfoot a.sfoot__totop{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border:1px solid #d5dde8;border-radius:999px;background:#fff;color:#1e3a5f;font-size:13px;font-weight:500}
+.sfoot a.sfoot__totop:hover{border-color:#1e3a5f}
+@media (max-width:900px){.sfoot__cols{grid-template-columns:repeat(2,minmax(0,1fr))}.sfoot__top,.sfoot__bottom{flex-direction:column;align-items:flex-start}.sfoot__bottom-right{flex-wrap:wrap}}
+@media (max-width:560px){.sfoot__wrap{padding:26px 20px 22px}.sfoot__top-right{flex-direction:column;align-items:flex-start;gap:18px}.sfoot__cols{gap:30px 20px;padding:34px 0}.sfoot__ask{flex-wrap:wrap}}

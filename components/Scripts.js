@@ -54,7 +54,7 @@ export default function Scripts() {
 
     /* footer back-to-top (the #header anchor doesn't scroll when the header is fixed/sticky) */
     on(document, 'click', (e) => {
-      const a = e.target.closest && e.target.closest('.cs-footer__top');
+      const a = e.target.closest && e.target.closest('.cs-footer__top, .sfoot__totop');
       if (!a) return;
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
