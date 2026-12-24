@@ -1,6 +1,7 @@
 'use server';
 
 import { addLead } from '../../lib/store';
+import { notifyNewLead } from '../../lib/notify';
 import { PUBLIC_FORM, getReferral, publicHelpOptions, referralHelpOptions } from '../../lib/referrals';
 
 const clip = (v, n) => String(v || '').trim().slice(0, n);
@@ -35,21 +36,24 @@ export async function submitReferralAction(_prev, formData) {
     ...(obstacle ? [{ id: 'obstacle', question: 'What’s getting in the way?', answer: obstacle }] : []),
   ];
 
+  const lead = isPublic ? {
+    name: firstName,
+    email,
+    source: 'Inquiry short form',
+    payload: { businessName, answers, tags: ['Inquiry short form'] },
+  } : {
+    name: firstName,
+    email: '',
+    source: `Referral: ${ref.business}`,
+    payload: { businessName, answers, referredBy: `${ref.person}, ${ref.business}`, tags: ['Referral'] },
+  };
+
   try {
-    await addLead(isPublic ? {
-      name: firstName,
-      email,
-      source: 'Inquiry short form',
-      payload: { businessName, answers, tags: ['Inquiry short form'] },
-    } : {
-      name: firstName,
-      email: '',
-      source: `Referral: ${ref.business}`,
-      payload: { businessName, answers, referredBy: `${ref.person}, ${ref.business}`, tags: ['Referral'] },
-    });
+    await addLead(lead);
   } catch (e) {
     console.error('[referral] saving lead failed:', e);
     return { error: 'Sorry, that didn’t go through. Please email info@codesquad.ai and we’ll pick it up.' };
   }
+  await notifyNewLead(lead);
   return { ok: true, firstName };
 }
