@@ -35,7 +35,7 @@ const structuredData = {
           return {
             '@type': 'Offer',
             itemOffered: { '@type': 'Service', name: e.name, description: e.text },
-            ...(tier?.amount ? { price: tier.amount, priceCurrency: 'USD' } : {}),
+            ...(tier?.amount != null ? { price: tier.amount, priceCurrency: 'USD' } : {}),
           };
         }),
       },
@@ -56,6 +56,9 @@ const proofCards = proof.map((slug) => {
 
 const totalItems = included.reduce((n, g) => n + g.items.length, 0);
 
+// A crossed-out old price. Screen readers skip the strike-through, so say it in words.
+const Was = ({ children }) => <s className="aie-was"><span className="sr-only">was </span>{children}</s>;
+
 // ChatGPT first: it is the tool most teams already have, and it renders first on load.
 const heroTools = ['ChatGPT', 'Claude', 'Gemini', 'Muse AI'];
 
@@ -72,15 +75,15 @@ export default function AiEcosystem() {
           <div className="aie-land__main">
             <p className="aie-land__pill">For teams of 10 to 50</p>
             <h1>Your team has <ToolRotator words={heroTools} suffix="." /><br /> Nobody uses it <em>properly.</em></h1>
-            <p className="aie-land__lead">We set up Claude, ChatGPT or Gemini around your business, build the workflows, and train your team to run them. Live in 14 days.</p>
+            <p className="aie-land__lead">We set up Claude, ChatGPT or Gemini around your business, build the workflows, and record training on your setup. Live in 14 days.</p>
             <ul className="aie-land__stats">
               {landingStats.map((st) => (
                 <li key={st.label}><b>{st.value}</b><span>{st.label}</span></li>
               ))}
             </ul>
-            <p className="aie-land__offer"><b>$1,000 setup</b> founding price for our first five clients.<br />Not in use by day 14? We keep working at no extra cost.</p>
+            <p className="aie-land__offer"><b>January offer: <Was>$1,000</Was> free setup.</b><br />Monthly care is <Was>$1,000</Was> $500 a month. Not in use by day 14? We keep working at no extra cost.</p>
             <div className="aie-land__cta">
-              <a className="btn btn-blue" href={startPath}>Book a free discussion <span aria-hidden="true">&rarr;</span></a>
+              <a className="btn btn-blue" href={startPath}>Reserve a free slot <span aria-hidden="true">&rarr;</span></a>
               <span>20 minutes. No pressure.</span>
             </div>
           </div>
@@ -92,6 +95,30 @@ export default function AiEcosystem() {
               ))}
             </ul>
           </aside>
+        </div>
+      </section>
+
+      <section className="aie-sec aie-pricing" id="pricing" aria-labelledby="aie-pricing-h">
+        <div className="wrap">
+          <div className="aie-head">
+            <h2 id="aie-pricing-h">Simple pricing</h2>
+            <p>January offer: free setup, with monthly care at half price. No long contract.</p>
+          </div>
+          <div className="aie-price-grid">
+            {pricing.map((t) => (
+              <article key={t.tier} className={`aie-price${t.featured ? ' is-featured' : ''}`} aria-label={t.tier}>
+                <p className="aie-price__label">{t.label}</p>
+                <p className="aie-price__amount">{t.was ? <><Was>{t.was}</Was> </> : null}{t.price}{t.per ? <span> {t.per}</span> : null}</p>
+                <p className="aie-price__note">{t.note}</p>
+                <ul>
+                  {t.items.map((it) => <li key={it}>{it}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <div className="aie-price-cta">
+            <a className="btn btn-blue" href={startPath}>Reserve a free slot <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
       </section>
 
@@ -110,30 +137,6 @@ export default function AiEcosystem() {
               <h3>Probably not the right time if</h3>
               <ul>{fit.no.map((t) => <li key={t}>{t}</li>)}</ul>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="aie-sec aie-pricing" id="pricing" aria-labelledby="aie-pricing-h">
-        <div className="wrap">
-          <div className="aie-head">
-            <h2 id="aie-pricing-h">Simple pricing</h2>
-            <p>One setup, then monthly care. No long contract.</p>
-          </div>
-          <div className="aie-price-grid">
-            {pricing.map((t) => (
-              <article key={t.tier} className={`aie-price${t.featured ? ' is-featured' : ''}`} aria-label={t.tier}>
-                <p className="aie-price__label">{t.label}</p>
-                <p className="aie-price__amount">{t.price}{t.per ? <span> {t.per}</span> : null}</p>
-                <p className="aie-price__note">{t.note}</p>
-                <ul>
-                  {t.items.map((it) => <li key={it}>{it}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
-          <div className="aie-price-cta">
-            <a className="btn btn-blue" href={startPath}>Book a free discussion <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </section>
@@ -214,7 +217,7 @@ export default function AiEcosystem() {
             <p className="aie-kicker">Questions</p>
             <h2 id="aie-faq-h">Before you book</h2>
             <p>Not sure yet? A free 20-minute discussion shows where AI fits your team before you commit to anything.</p>
-            <a className="btn btn-blue" href={startPath}>Book a free discussion</a>
+            <a className="btn btn-blue" href={startPath}>Reserve a free slot</a>
           </div>
           <div className="aie-faq-list">
             {faqs.map(({ q, a }) => (

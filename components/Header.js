@@ -1,4 +1,4 @@
-// focused: landing pages (AI Ecosystem) show only the logo and the one button.
+// focused: landing pages (AI Ecosystem) show only the logo; the page has its own buttons.
 export default function Header({ focused = false }) {
   const cta = <a href="/inquiry" className="btn btn-dark">Book a free discussion</a>;
   return (
@@ -8,7 +8,7 @@ export default function Header({ focused = false }) {
           <img className="logo-on-light" src="/logo.png" alt="CodeSquad — AI Solutions" width="190" height="41" />
           <img className="logo-on-dark" src="/logo-dark.png" alt="CodeSquad — AI Solutions" width="190" height="35" />
         </a>
-        {focused ? <div className="nav-cta nav-cta--solo">{cta}</div> : <>
+        {!focused && <>
         <nav className="nav-links" id="navLinks">
           <div className="nav-center">
             <a href="/">Home</a>

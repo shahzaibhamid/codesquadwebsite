@@ -92,7 +92,7 @@ const askAi = [
 
 const ArrowIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 
-export default function Footer() {
+export default function Footer({ focused = false }) {
   return (
     <footer className="sfoot">
       <div className="sfoot__wrap">
@@ -106,7 +106,7 @@ export default function Footer() {
                 <li key={s.name}><a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name}>{s.icon}</a></li>
               ))}
             </ul>
-            <a className="sfoot__cta" href="/inquiry">Book a free discussion <ArrowIcon /></a>
+            {!focused && <a className="sfoot__cta" href="/inquiry">Book a free discussion <ArrowIcon /></a>}
           </div>
         </div>
 

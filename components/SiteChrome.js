@@ -10,12 +10,14 @@ export default function SiteChrome({ children }) {
   if (path.startsWith('/dashboard')) return <>{children}</>;
   // The referral page is focused: no site header, footer or mobile bar.
   if (path === '/discussion') return <>{children}<Scripts /></>;
+  // The AI Ecosystem landing page keeps its buttons in the page itself.
+  const focused = path === '/ai-ecosystem';
   return (
     <>
-      <Header focused={path === '/ai-ecosystem'} />
+      <Header focused={focused} />
       {children}
-      <Footer />
-      <MobileCta />
+      <Footer focused={focused} />
+      {!focused && <MobileCta />}
       <Scripts />
     </>
   );
