@@ -145,7 +145,7 @@ export default function AiEcosystem() {
         <div className="wrap">
           <div className="aie-head">
             <h2 id="aie-pricing-h">Simple pricing</h2>
-            <p>January offer: free setup, with monthly care at half price. One price covers everything, with no hidden charges and no long contract.</p>
+            <p>January offer: free setup, with monthly care at half price. One price covers all our work, with no hidden charges and no long contract.</p>
           </div>
           <div className="aie-price-grid">
             {pricing.map((t) => (
@@ -159,6 +159,7 @@ export default function AiEcosystem() {
               </article>
             ))}
           </div>
+          <p className="aie-price-note">Your ad budget and any platforms you use, such as ChatGPT, Claude, Mailchimp or your CRM, are separate. You pay those companies directly.</p>
           <div className="aie-price-cta">
             <a className="btn btn-blue" href={startPath}>Reserve a free slot <span aria-hidden="true">&rarr;</span></a>
           </div>

@@ -4754,3 +4754,4 @@ footer.sfoot{position:relative;z-index:1;margin-top:0;padding:0;color:#4a5565;ba
   .aie-covers{flex-direction:column;align-items:flex-start;gap:14px}
   .aie-covers ul{justify-content:flex-start;gap:8px 24px}
 }
+.aie-price-note{margin:22px 0 0;color:var(--muted);font-size:15px;line-height:1.6;text-align:center}
