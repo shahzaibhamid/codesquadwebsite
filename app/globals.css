@@ -4757,18 +4757,32 @@ footer.sfoot{position:relative;z-index:1;margin-top:0;padding:0;color:#4a5565;ba
 .aie-proof-all{margin:28px 0 0;text-align:center}
 @media (min-width:761px){.aie-classic .aie-proof-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* AI Ecosystem hero: on a laptop the whole hero, down to the "One ecosystem for" line, fits one screen.
-   --air is the height left over on that screen, shared out between the rows. */
+/* AI Ecosystem hero: fills the first screen, down to the "One ecosystem for" line.
+   --u is 1px on a 1440 x 789 laptop window and grows or shrinks with the screen, so the text,
+   boxes and gaps keep their proportions. Height still left over goes around the top part. */
 @media (min-width:961px){
-  .aie-land{--air:clamp(0px,calc(100svh - 738px),180px);padding:calc(96px + .2*var(--air)) 0 calc(26px + .12*var(--air))}
-  .aie-land h1{margin-top:calc(14px + .08*var(--air));font-size:clamp(38px,4vw,56px)}
-  .aie-land__lead{margin-top:calc(12px + .08*var(--air));font-size:17px}
-  .aie-land .aie-land__offer{margin-top:calc(16px + .1*var(--air));padding:14px 20px}
-  .aie-land__cta{margin-top:calc(18px + .12*var(--air))}
-  .aie-land__stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:calc(24px + .2*var(--air))}
-  .aie-land__stats li{padding:12px 16px}
-  .aie-covers{margin-top:calc(22px + .12*var(--air));padding-top:calc(20px + .1*var(--air))}
-  .aie-covers li{font-size:clamp(22px,2.1vw,30px)}
+  .aie-land{--u:clamp(.82px,min(100vw / 1440,100svh / 789),1.25px);display:flex;flex-direction:column;min-height:min(100svh,1500px);padding:max(84px,calc(102*var(--u))) 0 calc(30*var(--u))}
+  .aie-land>.wrap{width:100%}
+  .aie-land>.aie-land__grid{margin-block:auto}
+  .aie-land__pill{padding:calc(6*var(--u)) calc(14*var(--u));font-size:max(11.5px,calc(12*var(--u)))}
+  .aie-land h1{margin-top:calc(18*var(--u));font-size:calc(56*var(--u))}
+  .aie-land__lead{margin-top:calc(16*var(--u));font-size:max(15px,calc(17*var(--u)))}
+  .aie-land .aie-land__offer{margin-top:calc(20*var(--u));padding:calc(14*var(--u)) calc(20*var(--u));font-size:max(14px,calc(15.5*var(--u)))}
+  .aie-land__offer b{font-size:max(15px,calc(17*var(--u)))}
+  .aie-land__cta{margin-top:calc(22*var(--u))}
+  .aie-land__cta .btn{padding:calc(16*var(--u)) calc(27*var(--u));font-size:max(14px,calc(15*var(--u)))}
+  .aie-land__cta span{font-size:max(13px,calc(14*var(--u)))}
+  .aie-land__day14{padding:calc(24*var(--u)) calc(26*var(--u))}
+  .aie-land__day14-h{font-size:max(11.5px,calc(12*var(--u)))}
+  .aie-land__day14 li{padding-block:calc(14*var(--u));font-size:max(12.5px,calc(13.5*var(--u)))}
+  .aie-land__day14 li::before{top:calc(18*var(--u))}
+  .aie-land__day14 b{font-size:max(14px,calc(15*var(--u)))}
+  .aie-land__stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:calc(32*var(--u))}
+  .aie-land__stats li{padding:calc(12*var(--u)) calc(16*var(--u));font-size:max(12px,calc(13*var(--u)))}
+  .aie-land__stats b{font-size:min(10cqi,calc(22*var(--u)))}
+  .aie-covers{margin-top:calc(28*var(--u));padding-top:calc(24*var(--u))}
+  .aie-covers p{font-size:max(14px,calc(16*var(--u)))}
+  .aie-covers li{font-size:calc(30*var(--u))}
 }
 
 /* Case study pages: the client's video, under the hero */
