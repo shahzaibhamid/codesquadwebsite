@@ -8,7 +8,7 @@ import { organization } from '../../lib/structured-data';
 import { siteUrl } from '../../lib/site-url';
 import {
   ecosystemPath, ecosystemTitle, ecosystemDescription, phases, included,
-  fit, proof, videoCases, engagements, faqs, proofStat, landingStats, dayFourteen, pricing, startPath,
+  fit, proof, videoCases, covers, engagements, faqs, proofStat, landingStats, dayFourteen, pricing, startPath,
 } from '../../lib/aiEcosystem';
 
 export const metadata = {
@@ -96,6 +96,12 @@ export default function AiEcosystem() {
               ))}
             </ul>
           </aside>
+        </div>
+        <div className="wrap">
+          <div className="aie-covers">
+            <p id="aie-covers-h">One ecosystem for</p>
+            <ul aria-labelledby="aie-covers-h">{covers.map((c) => <li key={c}>{c}</li>)}</ul>
+          </div>
         </div>
       </section>
 
