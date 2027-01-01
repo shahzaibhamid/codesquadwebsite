@@ -1,5 +1,6 @@
 import JsonLd from '../../components/JsonLd';
 import TrackView from '../../components/TrackView';
+import VideoReview from '../../components/VideoReview';
 import ToolRotator from '../../components/ai-ecosystem/ToolRotator';
 import stories from '../../lib/data/client-stories.json';
 import cases from '../../lib/data/case-studies.json';
@@ -7,7 +8,7 @@ import { organization } from '../../lib/structured-data';
 import { siteUrl } from '../../lib/site-url';
 import {
   ecosystemPath, ecosystemTitle, ecosystemDescription, phases, included,
-  fit, proof, engagements, faqs, proofStat, landingStats, dayFourteen, pricing, startPath,
+  fit, proof, videoCases, engagements, faqs, proofStat, landingStats, dayFourteen, pricing, startPath,
 } from '../../lib/aiEcosystem';
 
 export const metadata = {
@@ -95,6 +96,42 @@ export default function AiEcosystem() {
               ))}
             </ul>
           </aside>
+        </div>
+      </section>
+
+      <section className="aie-sec aie-cases" id="case-studies" aria-labelledby="aie-cases-h">
+        <div className="wrap">
+          <div className="aie-head">
+            <p className="aie-kicker">Case studies</p>
+            <h2 id="aie-cases-h">See it working in real businesses</h2>
+            <p>Two clients, what was slowing them down, and the system we built for each.</p>
+          </div>
+          {videoCases.map((c) => (
+            <article key={c.slug} className="aie-case" aria-labelledby={`case-${c.slug}`}>
+              <div className="aie-case__media">
+                <VideoReview id={c.videoId} title={c.videoTitle} label={null} hd />
+                <figure className="aie-case__quote">
+                  <img src={c.personImg} width="52" height="52" alt="" loading="lazy" decoding="async" />
+                  <div>
+                    <blockquote>“{c.quote}”</blockquote>
+                    <figcaption><strong>{c.person}</strong>, {c.name}</figcaption>
+                  </div>
+                </figure>
+              </div>
+              <div className="aie-case__copy">
+                <p className="aie-case__tag"><strong>{c.name}</strong>{c.tag}</p>
+                <h3 id={`case-${c.slug}`}>{c.title}</h3>
+                <dl className="aie-case__story">
+                  <div><dt>Before</dt><dd>{c.before}</dd></div>
+                  <div><dt>What we built</dt><dd>{c.built}</dd></div>
+                </dl>
+                <ul className="aie-case__metrics">
+                  {c.metrics.map((m) => <li key={m.label}><b>{m.value}</b><span>{m.label}</span></li>)}
+                </ul>
+                <a className="aie-textlink" href={`/case-studies/${c.slug}`}>Read the {c.name} case study</a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -193,7 +230,7 @@ export default function AiEcosystem() {
       <section className="aie-sec aie-proof-sec" aria-labelledby="aie-proof-h">
         <div className="wrap">
           <div className="aie-head">
-            <p className="aie-kicker">Client work</p>
+            <p className="aie-kicker">More client work</p>
             <h2 id="aie-proof-h">Built by the team that has trained {proofStat} people.</h2>
           </div>
           <div className="aie-proof-grid">
