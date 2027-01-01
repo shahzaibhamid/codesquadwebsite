@@ -4710,3 +4710,70 @@ footer.sfoot{position:relative;z-index:1;margin-top:0;padding:0;color:#4a5565;ba
 .sfoot a.sfoot__totop:hover{border-color:#1e3a5f}
 @media (max-width:900px){.sfoot__cols{grid-template-columns:repeat(2,minmax(0,1fr))}.sfoot__top,.sfoot__bottom{flex-direction:column;align-items:flex-start}.sfoot__bottom-right{flex-wrap:wrap}}
 @media (max-width:560px){.sfoot__wrap{padding-top:26px;padding-bottom:22px}.sfoot__top-right{flex-direction:column;align-items:flex-start;gap:18px}.sfoot__cols{gap:30px 20px;padding:34px 0}.sfoot__ask{flex-wrap:wrap}}
+
+/* ===== AI Ecosystem: featured video case studies ===== */
+.aie-cases{background:var(--paper)}
+.aie-case{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,4.5vw,68px);align-items:center}
+.aie-case.is-flipped{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+.aie-case.is-flipped .aie-case__media{order:2}
+.aie-case .cons-video{border-radius:18px;box-shadow:0 30px 60px -36px rgba(14,27,51,.55)}
+.aie-case .cons-video--poster:focus-visible{outline:3px solid var(--aie-accent);outline-offset:4px}
+.aie-case__quote{display:flex;align-items:flex-start;gap:16px;margin:24px 0 0}
+.aie-case__quote img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover}
+.aie-case__quote blockquote{margin:0;color:var(--aie-ink);font-size:17px;line-height:1.55}
+.aie-case__quote figcaption{margin-top:6px;color:var(--aie-muted);font-size:14px}
+.aie-case__quote strong{color:var(--aie-ink)}
+.aie-case__tag{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;color:var(--aie-muted);font-size:15px}
+.aie-case__tag strong{color:#08695e}
+.aie-case h3{margin:12px 0 0;font-size:clamp(26px,2.5vw,36px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.aie-case__story{display:grid;gap:14px;margin:22px 0 0}
+.aie-case__story div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px}
+.aie-case__story dt{color:var(--aie-ink);font-size:15px;font-weight:700;line-height:1.6}
+.aie-case__story dd{margin:0;font-size:16px;line-height:1.6}
+.aie-case__metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin:28px 0;padding:22px 0;border-block:1px solid var(--aie-line);list-style:none}
+.aie-case__metrics b{display:block;color:var(--aie-ink);font-family:var(--font-display);font-size:clamp(22px,1.9vw,28px);font-weight:700;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.aie-case__metrics span{display:block;margin-top:8px;font-size:14px;line-height:1.45}
+@media (max-width:960px){
+  .aie-case,.aie-case.is-flipped{grid-template-columns:1fr}
+  .aie-case.is-flipped .aie-case__media{order:0}
+}
+@media (max-width:560px){
+  .aie-case__story div{grid-template-columns:1fr;gap:2px}
+  .aie-case__metrics{grid-template-columns:1fr;gap:14px}
+  .aie-case__metrics li{display:grid;grid-template-columns:126px minmax(0,1fr);gap:14px;align-items:baseline}
+  .aie-case__metrics span{margin:0}
+}
+
+/* AI Ecosystem hero: what the ecosystem covers, one line across the bottom */
+.aie-covers{position:relative;display:flex;align-items:center;gap:clamp(24px,4vw,64px);margin-top:clamp(36px,4.5vw,60px);padding-top:clamp(26px,3vw,38px);border-top:1px solid rgba(195,206,227,.22)}
+.aie-covers p{flex:none;margin:0;color:#C3CEE3;font-size:16px}
+.aie-covers ul{display:flex;flex:1;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;margin:0;padding:0;list-style:none}
+.aie-covers li{color:#fff;font-family:var(--font-display);font-size:clamp(24px,2.5vw,36px);font-weight:600;line-height:1.15;letter-spacing:-.02em}
+@media (max-width:760px){
+  .aie-covers{flex-direction:column;align-items:flex-start;gap:14px}
+  .aie-covers ul{justify-content:flex-start;gap:8px 24px}
+}
+.aie-price-note{margin:22px 0 0;color:var(--muted);font-size:15px;line-height:1.6;text-align:center}
+.aie-proof-all{margin:28px 0 0;text-align:center}
+@media (min-width:761px){.aie-classic .aie-proof-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* AI Ecosystem hero: on a laptop the whole hero, down to the "One ecosystem for" line, fits one screen.
+   --air is the height left over on that screen, shared out between the rows. */
+@media (min-width:961px){
+  .aie-land{--air:clamp(0px,calc(100svh - 738px),180px);padding:calc(96px + .2*var(--air)) 0 calc(26px + .12*var(--air))}
+  .aie-land h1{margin-top:calc(14px + .08*var(--air));font-size:clamp(38px,4vw,56px)}
+  .aie-land__lead{margin-top:calc(12px + .08*var(--air));font-size:17px}
+  .aie-land .aie-land__offer{margin-top:calc(16px + .1*var(--air));padding:14px 20px}
+  .aie-land__cta{margin-top:calc(18px + .12*var(--air))}
+  .aie-land__stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:calc(24px + .2*var(--air))}
+  .aie-land__stats li{padding:12px 16px}
+  .aie-covers{margin-top:calc(22px + .12*var(--air));padding-top:calc(20px + .1*var(--air))}
+  .aie-covers li{font-size:clamp(22px,2.1vw,30px)}
+}
+
+/* Case study pages: the client's video, under the hero */
+.cs-study-part{display:contents}
+.cs-study-video{position:relative;z-index:1;padding:72px 0 0;background:#fff}
+.cs-study-video .cons-video{max-width:960px;margin:0 auto;border-radius:16px;box-shadow:0 20px 50px rgba(7,18,31,.18)}
+.cs-study-video .cons-video--poster:focus-visible{outline:3px solid #0c8a7c;outline-offset:4px}
+@media (max-width:800px){.cs-study-video{padding-top:48px}}
