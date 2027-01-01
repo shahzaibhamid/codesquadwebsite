@@ -8,7 +8,7 @@ import { organization } from '../../lib/structured-data';
 import { siteUrl } from '../../lib/site-url';
 import {
   ecosystemPath, ecosystemTitle, ecosystemDescription, included,
-  fit, proof, videoCases, covers, engagements, faqs, landingStats, dayFourteen, pricing, startPath,
+  fit, proof, proofHeadlines, videoCases, covers, engagements, faqs, landingStats, dayFourteen, pricing, startPath,
 } from '../../lib/aiEcosystem';
 
 export const metadata = {
@@ -52,7 +52,7 @@ const structuredData = {
 const proofCards = proof.map((slug) => {
   const story = stories.find((s) => s.slug === slug) || {};
   const study = cases.find((c) => c.slug === slug) || {};
-  return { slug, name: story.name || study.name, cat: study.cat, headline: story.headline || study.tagline, img: study.img || story.img };
+  return { slug, name: story.name || study.name, cat: study.cat, headline: proofHeadlines[slug] || story.headline || study.tagline, img: study.img || story.img };
 }).filter((c) => c.name);
 
 const totalItems = included.reduce((n, g) => n + g.items.length, 0);
@@ -105,7 +105,7 @@ export default function AiEcosystem() {
             <p className="aie-land__pill">For teams of 10 to 50</p>
             <h1>Your team has <ToolRotator words={heroTools} suffix="." /><br /> Nobody uses it <em>properly.</em></h1>
             <p className="aie-land__lead">We set up Claude, ChatGPT or Gemini around your business, build the workflows, and record training on your setup. Live in 14 days.</p>
-            <p className="aie-land__offer"><b>January offer: <Was>$1,000</Was> free setup.</b><br />Monthly care is <Was>$1,000</Was> $500 a month, with no hidden charges. Not in use by day 14? We keep working at no extra cost.</p>
+            <p className="aie-land__offer"><b>January offer: <Was>$1,000</Was> free setup. Monthly care is <Was>$1,000</Was> $500 a month.</b><br />No hidden charges. Not in use by day 14? We keep working at no extra cost.</p>
             <div className="aie-land__cta">
               <a className="btn btn-blue" href={startPath}>Reserve a free slot <span aria-hidden="true">&rarr;</span></a>
               <span>20 minutes. No pressure.</span>
@@ -227,7 +227,7 @@ export default function AiEcosystem() {
       <section className="aie-sec aie-proof-sec" aria-labelledby="aie-proof-h">
         <div className="wrap">
           <div className="aie-head">
-            <h2 id="aie-proof-h">More client work</h2>
+            <h2 id="aie-proof-h">Read the full case studies</h2>
           </div>
           <div className="aie-proof-grid">
             {proofCards.map((c, i) => (

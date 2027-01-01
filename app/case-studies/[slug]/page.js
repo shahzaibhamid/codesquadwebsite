@@ -4,6 +4,8 @@ import { canOptimizeImage } from '../../../lib/image-config.mjs';
 import { caseBody } from '../../../lib/reader-content';
 import { notFound } from 'next/navigation';
 import { getCases, getCase } from '../../../lib/store';
+import VideoReview from '../../../components/VideoReview';
+import { videoCases } from '../../../lib/aiEcosystem';
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -23,6 +25,27 @@ const CallArrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
 );
 
+const CaseVideo = ({ video }) => (
+  <section className="cs-study-video" aria-label={`${video.name} video`}>
+    <div className="cs-container">
+      <VideoReview id={video.videoId} title={video.videoTitle} label={null} hd />
+    </div>
+  </section>
+);
+
+// A designed body is one stored <article>. Open it up so the video can sit right under its hero.
+function DesignedStudy({ html, video }) {
+  const parts = video && html.match(/^\s*<article class="cs-study">([\s\S]*?<\/header>)([\s\S]*)<\/article>\s*$/);
+  if (!parts) return <><div dangerouslySetInnerHTML={{ __html: html }} />{video ? <CaseVideo video={video} /> : null}</>;
+  return (
+    <article className="cs-study">
+      <div className="cs-study-part" dangerouslySetInnerHTML={{ __html: parts[1] }} />
+      <CaseVideo video={video} />
+      <div className="cs-study-part" dangerouslySetInnerHTML={{ __html: parts[2] }} />
+    </article>
+  );
+}
+
 export default async function Page({ params }) {
   const item = await getCase(params.slug);
   const html = item?.body || '';
@@ -31,10 +54,11 @@ export default async function Page({ params }) {
   // copied from the old case_studies table are plain text sections, so wrap those in the
   // same hero + CTA layout instead of dropping them under the fixed header unstyled.
   const rendered = retargetCta(caseBody(html, item));
+  const video = videoCases.find((c) => c.slug === item.slug);
   const isDesigned = /class="cs-study"/.test(html);
   return (
     <main id="top" className={`cs-body cs-reader cs-reader--study${item.slug === 'eight-orbit-urban-farms' ? ' orbit-study' : ''}`}>
-      {isDesigned ? <div dangerouslySetInnerHTML={{ __html: rendered }} /> : (
+      {isDesigned ? <DesignedStudy html={rendered} video={video} /> : (
         <div>
           <article className="cs-study">
             <header className="cs-study-hero cs-study-hero--cover cs-study-hero--dark">
@@ -47,6 +71,7 @@ export default async function Page({ params }) {
                 {item.tagline ? <p className="cs-study-kicker">{item.tagline}</p> : null}
               </div>
             </header>
+            {video ? <CaseVideo video={video} /> : null}
             <section className="cs-study-section">
               <div className="cs-container">
                 <div className="cs-article" dangerouslySetInnerHTML={{ __html: rendered }} />
