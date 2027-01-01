@@ -82,7 +82,7 @@ export default function AiEcosystem() {
                 <li key={st.label}><b>{st.value}</b><span>{st.label}</span></li>
               ))}
             </ul>
-            <p className="aie-land__offer"><b>January offer: <Was>$1,000</Was> free setup.</b><br />Monthly care is <Was>$1,000</Was> $500 a month. Not in use by day 14? We keep working at no extra cost.</p>
+            <p className="aie-land__offer"><b>January offer: <Was>$1,000</Was> free setup.</b><br />Monthly care is <Was>$1,000</Was> $500 a month, with no hidden charges. Not in use by day 14? We keep working at no extra cost.</p>
             <div className="aie-land__cta">
               <a className="btn btn-blue" href={startPath}>Reserve a free slot <span aria-hidden="true">&rarr;</span></a>
               <span>20 minutes. No pressure.</span>
@@ -145,7 +145,7 @@ export default function AiEcosystem() {
         <div className="wrap">
           <div className="aie-head">
             <h2 id="aie-pricing-h">Simple pricing</h2>
-            <p>January offer: free setup, with monthly care at half price. No long contract.</p>
+            <p>January offer: free setup, with monthly care at half price. One price covers everything, with no hidden charges and no long contract.</p>
           </div>
           <div className="aie-price-grid">
             {pricing.map((t) => (
